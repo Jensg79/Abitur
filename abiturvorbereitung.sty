@@ -584,3 +584,28 @@ colframe=gray!85!black,fonttitle=\bfseries,
   top=5mm,
 fontupper=\warnfont\small\color{black},
 }
+
+% --- \Zettel[Optionen]{Text}: Achtung-Zettel, seitenabsolut platziert (Overlay) ---
+% Optionen (alle optional, Standardwerte in Klammern):
+%   von=oben|unten  Bezugsecke der Seite rechts oben bzw. rechts unten (oben)
+%   x=<Länge>       horizontale Verschiebung, negativ = nach links (-0.5cm)
+%   y=<Länge>       vertikale Verschiebung; bei von=oben negativ = nach unten,
+%                   bei von=unten positiv = nach oben (-6cm)
+%   winkel=<Grad>   Drehung (-20)
+%   b=<Länge>, h=<Länge>  Breite, Höhe des Zettels (5cm, 4cm)
+% Beispiel: \Zettel[y=-8cm,x=-1cm,b=4cm,h=3cm]{Text des Zettels}
+\newcommand{\Zettel}[2][]{%
+  \begingroup
+  \pgfkeys{/zettel/.cd,
+    von/.store in=\zettelVon, x/.store in=\zettelX, y/.store in=\zettelY,
+    winkel/.store in=\zettelWinkel, b/.store in=\zettelB, h/.store in=\zettelH,
+    von=oben, x=-0.5cm, y=-6cm, winkel=-20, b=5cm, h=4cm,
+    #1}%
+  \def\zettelUnten{unten}%
+  \ifx\zettelVon\zettelUnten\def\zettelEcke{south east}\else\def\zettelEcke{north east}\fi
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, rotate=\zettelWinkel, transform shape, inner sep=0pt]
+      at ([xshift=\zettelX, yshift=\zettelY]current page.\zettelEcke) {%
+        \begin{achtung}[width=\zettelB, height=\zettelH]#2\end{achtung}};
+  \end{tikzpicture}%
+  \endgroup}
