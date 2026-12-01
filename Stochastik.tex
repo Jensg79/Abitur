@@ -15,7 +15,7 @@ Zwei Ereignisse A und B heißen unvereinbar, wenn $A\cap B = \{ \}$.
 \end{merke}
 \section{Axiomatischer Aufbau der Wahrscheinlichkeit}
 Der axiomatische Aufbau der Wahrscheinlichkeitsrechnung geht auf den russischen Mathematiker Kolmogoroff zurück. Hierbei wird versucht, die gesamte Stochastik mit möglichst wenigen Annahmen zu beschreiben. Die sogenannten Axiome sind hierbei Grundannahmen, die weder bewiesen noch widerlegt werden können. Hierbei wird die Berechnung der Wahrscheinlichkeit durch eine Funktion $P$ beschrieben.\\
-\begin{defi}{Grundaxiome der Stochastik}{}
+\begin{defi}{Grundaxiome der Stochastik}{}\index{Axiome von Kolmogorov}
     Eine Funktion $P$, die jedem Ereignis A eine Wahrscheinlichkeit $P(A)$ zuordnet, nennt man Wahrscheinlichkeitsverteilung genau dann, wenn sie folgende Eigenschaften erfüllt:
     \begin{enumerate}
         \item $P(A)\geq 0$ für jedes Ereignis $A$ (Nichtnegativität),
@@ -23,7 +23,7 @@ Der axiomatische Aufbau der Wahrscheinlichkeitsrechnung geht auf den russischen 
         \item $P(A\cup B) = P(A) + P(B)$ für unvereinbare Ereignisse $A$ und $B$, also $A\cap B = \{\}$ (Additivität).
     \end{enumerate}
 \end{defi}
-\begin{beweis}{Folgerungen aus den Axiomen}
+\begin{beweis}{Folgerungen aus den Axiomen}\index{Additionssatz}\index{Gegenwahrscheinlichkeit}
 \textbf{Behauptung:} Für beliebige Ereignisse $A$ und $B$ gilt
 \begin{enumerate}
   \item $P(\{\,\}) = 0$,
@@ -150,7 +150,7 @@ Zwei Ereignisse $A$ und $B$ heißen \textbf{stochastisch unabhängig}, wenn
 \[P(A\cap B) = P(A)\cdot P(B)\]
 gilt. Andernfalls heißen sie \textbf{abhängig}.
 \end{defi}
-\begin{merke}{Unabhängigkeit und bedingte Wahrscheinlichkeit}{}
+\begin{merke}{Unabhängigkeit und bedingte Wahrscheinlichkeit}{}\index{Multiplikationssatz}
 Für $P(A)>0$ gilt: $A$ und $B$ sind genau dann unabhängig, wenn $P_A(B) = P(B)$ ist. Das Eintreten von $A$ ändert die Wahrscheinlichkeit von $B$ also nicht.\\
 Aus der Definition der bedingten Wahrscheinlichkeit folgt außerdem der \textbf{Multiplikationssatz} $P(A\cap B) = P(A)\cdot P_A(B)$.
 \end{merke}
@@ -160,12 +160,12 @@ Es ist $P_A(B) = \dfrac{P(A\cap B)}{P(A)}$. Daher gilt $P_A(B) = P(B)\Longleftri
 \begin{b8d}{Unabhängig ist nicht dasselbe wie unvereinbar}{}
 Sind $A$ und $B$ unvereinbar mit $P(A)>0$ und $P(B)>0$, so gilt $P(A\cap B)=0\neq P(A)\cdot P(B)$. Unvereinbare Ereignisse mit positiver Wahrscheinlichkeit sind also immer \emph{abhängig}: Tritt $A$ ein, kann $B$ nicht mehr eintreten.
 \end{b8d}
-\begin{beweis}{Mit $A$ und $B$ sind auch $A$ und $\overline{B}$ unabhängig}
+\begin{beweis}{Unabhängigkeit der Gegenereignisse}
 Sind $A$ und $B$ unabhängig, so folgt mit $A = (A\cap B)\cup(A\cap\overline{B})$ (unvereinbare Teile)
 \[P(A\cap\overline{B}) = P(A)-P(A\cap B) = P(A)-P(A)\cdot P(B) = P(A)\cdot\big(1-P(B)\big) = P(A)\cdot P(\overline{B}).\]
 Also sind auch $A$ und $\overline{B}$ unabhängig. Vertauscht man die Rollen, folgt dasselbe für $\overline{A}$ und $B$, und nochmaliges Anwenden zeigt es für $\overline{A}$ und $\overline{B}$.\BeweisEnde
 \end{beweis}
-\begin{bsp}{Vierfeldertafel und Unabhängigkeit}{}
+\begin{bsp}{Vierfeldertafel und Unabhängigkeit}{}\index{Vierfeldertafel}
 An einer Schule fahren $60\,\%$ der Lernenden mit dem Rad ($R$), $50\,\%$ der Lernenden sind Jungen ($J$) und $36\,\%$ sind Jungen, die mit dem Rad fahren. Eine \textbf{Vierfeldertafel} ordnet die Wahrscheinlichkeiten der vier Kombinationen und ihrer Summen. Gegebene Werte stehen zuerst, der Rest folgt aus den Zeilen- und Spaltensummen:
 \begin{center}
 \begin{tabular}{c|c|c|c}
@@ -177,7 +177,7 @@ $\overline{R}$ & $0{,}14$ & $0{,}26$ & $0{,}4$ \\ \hline
 \end{center}
 Prüfung auf Unabhängigkeit: $P(R)\cdot P(J) = 0{,}6\cdot 0{,}5 = 0{,}30\neq 0{,}36 = P(R\cap J)$. Die Ereignisse sind abhängig. Gleichwertig: $P_J(R)=\frac{0{,}36}{0{,}5} = 0{,}72\neq 0{,}6 = P(R)$.
 \end{bsp}
-\begin{satz}{Totale Wahrscheinlichkeit und Satz von Bayes}{}
+\begin{satz}{Totale Wahrscheinlichkeit und Satz von Bayes}{}\index{Totale Wahrscheinlichkeit}\index{Satz von Bayes}
 Für Ereignisse $A$ und $B$ mit $0<P(A)<1$ und $P(B)>0$ gilt
 \[P(B) = P(A)\cdot P_A(B)+P(\overline{A})\cdot P_{\overline{A}}(B)\qquad\text{und}\qquad P_B(A) = \dfrac{P(A)\cdot P_A(B)}{P(B)}.\]
 \end{satz}
@@ -530,7 +530,7 @@ $\omega$ & $P(\omega)$ & $X=x$\\
 Durch das obige Baumdiagramm ist folgendes Bernoulli-Experiment simuliert. \\ In einer Urne befinden sich \(19\) weiße und eine schwarze Kugel. Aus dieser Urne werden drei Kugeln \textbf{mit Zurücklegen} gezogen und  \(1\) für eine weiße Kugel bzw. \(0\) für eine schwarze notiert. Das Zufallsexperiment kann damit durch eine Bernoulli-Kette der Länge \(3\) mit dem Parameter \(p=\dfrac{19}{20} = 0,95\) beschrieben werden. Die Zufallsgröße \(X\) gibt die Anzahl der weißen Kugeln an. \\[0.2cm]
 Aus der obigen Tabelle ist zu sehen, dass es 3  unterschiedliche Pfade für \(2\) Treffer, also \(X=2\),  gibt. Daraus ist leicht zu berechnen, dass \(P(X=2) = 3\cdot 0,95^2\cdot 0,05\) gilt.\\[0.2cm] Verallgemeinert kann man sehen, dass für die Anzahl der Pfade \(\binom{3}{k}\) gilt und sich die passende Wahrscheinlichkeit mit\\[0.2cm]  \(P(X=k) =\binom{3}{k} \cdot 0{,}95^k \cdot 0{,}05^{3-k} \) berechnen lässt.
 \end{bsp}
-\begin{satz}{Wahrscheinlichkeit in einer Bernoulli-Kette}{}\index{Zufallsgröße!Binomialverteilung!Wahrscheinlichkeit}
+\begin{satz}{Wahrscheinlichkeit in einer Bernoulli-Kette}{}\index{Bernoulli-Formel}\index{Zufallsgröße!Binomialverteilung!Wahrscheinlichkeit}
     Gegeben ist eine Bernoulli-Kette der Länge \(n\) mit \(n \in \mathds{N}\setminus\{0\}\) und der Trefferwahrscheinlichkeit \(p\). Die Zufallsgröße \(X\) gibt die Anzahl der Treffer an. \\[0.2cm]
     Dann beträgt die Wahrscheinlichkeit für genau \(k\) Treffer mit \(k\in\{0;1;2;3;\ldots ; n\}\) \\ \(P(X=k) = \binom{n}{k}\cdot p^k \cdot \left(1-p\right)^{n-k}\)
 \end{satz}
@@ -744,7 +744,7 @@ also: „höchstens \(x\) Treffer“ (für jedes \(x\) aus der Liste).
          \item[Standardabweichung:]\(\sigma = \sqrt{n\cdot p \cdot q } = \sqrt{n\cdot p\cdot \left(1-p\right)}\) 
      \end{description} 
     \end{defi}
-\begin{exkurs}{Erwartungswert und Varianz der Binomialverteilung}
+\begin{exkurs}{Erwartungswert und Varianz der Binomialverteilung}\index{Indikatorvariable}
 \textbf{Behauptung:} Für $X\sim B(n;p)$ gilt $E(X)=n\cdot p$ und $Var(X)=n\cdot p\cdot(1-p)$.\\
 \textbf{Idee:} Man zerlegt $X$ in eine Summe von $n$ einfachen Zufallsgrößen.\\
 \textbf{Beweis:} Sei $X_i$ die Indikatorvariable des $i$-ten Versuchs: $X_i=1$ bei Treffer, sonst $X_i=0$. Dann ist $X=X_1+\ldots+X_n$ und

@@ -1,8 +1,8 @@
 \begin{section}{Lokales Differenzieren}\index{Differenzieren!lokal}
 \begin{subsection}{Die mittlere Änderungsrate}
-\begin{defi}{Die mittlere Änderungsrate}{maer}\index{Änderungsrate!mittlere}
+\begin{defi}{Die mittlere Änderungsrate}{maer}\index{Aenderungsrate@Änderungsrate!mittlere}
 Der Quotient $$\dfrac{\Delta y}{\Delta x} = \dfrac{f(b) - f(a)}{b - a}$$ heißt mittlere Änderungsrate oder Differenzenquotient der Funktion f im Intervall $\left[a;b\right]$.\\
-Die geometrische Deutung des Differenzenquotient \index{Änderungsrate!Differenzenquotient} ist die Steigung der Sekante durch die Punkte $P(a|f(a))$ und $Q(b|f(b))$ am Graphen $G_f$ der Funktion $f$.
+Die geometrische Deutung des Differenzenquotient \index{Aenderungsrate@Änderungsrate!Differenzenquotient} ist die Steigung der Sekante durch die Punkte $P(a|f(a))$ und $Q(b|f(b))$ am Graphen $G_f$ der Funktion $f$.
 \end{defi}
 \begin{bsp}{Ein Beispiel für die mittlere Änderungsrate}{bspmaer}
 Gegeben sind die Punkte $P(3|4)$ und $Q(6|1)$ auf dem Graphen $G_f$ einer Funktion $f$. Die mittlere Änderungsrate bestimmt sich damit wie folgt: $$ \dfrac{\Delta y}{\Delta x} = \dfrac{4-1}{3-6} = \dfrac{3}{-3} = -1$$
@@ -60,7 +60,7 @@ Die mittlere Änderungsrate beschreibt die durchschnittliche Steigung des Graphe
 \end{itemize}
 \end{merke}
 Um die Ableitung zu definieren, betrachten wir als Beispiel die Normalparabel mit der Gleichung $$ y=x^2 $$ und darauf einen Punkt $P(1,5|2,25)$. Zur Bestimmung der Sekantensteigung bildet man den Differenzenquotienten zwischen dem Punkt $P$ und einem weiteren beliebigen Punkt $Q(x|x^2)$. 
-\begin{bem*}{Differenzenquotient für $f(x) =x^2 $}\index{Änderungsrate!Differenzenquotient}
+\begin{bem*}{Differenzenquotient für $f(x) =x^2 $}\index{Aenderungsrate@Änderungsrate!Differenzenquotient}
   
   $$ m_s(x)= \dfrac{\Delta y}{\Delta x} = \dfrac{f(x) - 2,25}{x - 1,5} = \dfrac{x^2 - 2,25}{x- 1,5} = \dfrac{(x-1,5)(x+1,5)}{x-1,5} =x+1,5 $$
 Nähert sich der Punkt $Q$ beliebig nahe an den Punkt $P$ an, so unterscheidet sich die Steigung der Sekante immer weniger von 3. Man spricht in diesem Fall auch von einem Grenzwert.
@@ -131,12 +131,12 @@ Die graphische Darstellung der h-Methode an einem Beispiel!
 \end{achtung}
 };
 \end{tikzpicture}
-\index{Änderungsrate!lokale}
+\index{Aenderungsrate@Änderungsrate!lokale}
 \begin{bem*}{Tangentensteigung}{}
    Die Ableitung $f'(x_0)$ entspricht der Steigung der Tangente am Graphen von $f$ an der Stelle $x_0$. Dabei ist die Ableitung ein Maß dafür, wie stark sich die Funktionswerte in einer Umgebung um die Stelle $x_0$ ändern. \\
    Bei zeitlichen  Vorgängen spricht man von einer \textcolor{red}{momentanen Änderungsrate}, bei anderen Vorgängen von einer \textcolor{red}{lokalen Änderungsrate}.
 \end{bem*}
-\index{Änderungsrate!Steigungswinkel}
+\index{Aenderungsrate@Änderungsrate!Steigungswinkel}
 \index{Steigungswinkel}
 \begin{bem*}{Der Steigungswinkel}{}
 Der \textcolor{red}{Steigungswinkel} $\alpha$ einer Tangente ist der Winkel, den die Tangente mit der positiven x-Achse einschließt, mit $-90^{\circ}<\alpha<90^{\circ}$. Der Tangens des Steigungswinkels $\alpha$ ist gleich der Steigung $m$:$$\tan{(\alpha)} = m$$ \begin{center}
@@ -197,7 +197,7 @@ Als Beispiel für die Möglichkeiten der h-Methode werden die Ableitungen mehrer
 \begin{bsp*}{Ableitungen ausgesuchter Funktionen}{}
 Im Folgenden werden die Ableitungen einiger Funktionen mithilfe der h-Methode gebildet. Dabei wird eine beliebige aber feste Stelle $x_0$ verwendet.
 \begin{itemize}
-    \item Die konstante Funktion $f(x) = c$. \index{Ableitung!h-Methode!$f(x) =c$}
+    \item Die konstante Funktion $f(x) = c$. \index{Ableitung!h-Methode!konstante Funktion}
     \begin{equation*}
 \begin{split}
 f'(x_0)&= \lim_{h\rightarrow 0} \dfrac{f(x_0 +h) - f(x_0)}{h}\\
@@ -205,7 +205,7 @@ f'(x_0)&= \lim_{h\rightarrow 0} \dfrac{f(x_0 +h) - f(x_0)}{h}\\
  &= 0
 \end{split}
 \end{equation*}
-\item Die lineare Funktion $f(x) = m\cdot x + t$\index{Ableitung!h-Methode!$f(x) =m\cdot x + t$}
+\item Die lineare Funktion $f(x) = m\cdot x + t$\index{Ableitung!h-Methode!lineare Funktion}
 \begin{equation*}
 \begin{split}
 f'(x_0)&= \lim_{h\rightarrow 0} \dfrac{f(x_0 +h) - f(x_0)}{h}\\
@@ -215,7 +215,7 @@ f'(x_0)&= \lim_{h\rightarrow 0} \dfrac{f(x_0 +h) - f(x_0)}{h}\\
  &= \lim_{h\rightarrow 0} m = m
 \end{split}
 \end{equation*}
-\item Die einfache gebrochen-rationale Funktion $f(x) = \dfrac{1}{x}$\index{Ableitung!h-Methode!$f(x) =\frac{1}{x}$}
+\item Die einfache gebrochen-rationale Funktion $f(x) = \dfrac{1}{x}$\index{Ableitung!h-Methode!Kehrwertfunktion}
 \begin{equation*}
 \begin{split}
 f'(x_0)&= \lim_{h\rightarrow 0} \dfrac{f(x_0 +h) - f(x_0)}{h}\\
@@ -232,7 +232,7 @@ f'(x_0)&= \lim_{h\rightarrow 0} \dfrac{f(x_0 +h) - f(x_0)}{h}\\
 \end{equation*}
 \end{itemize}
 \end{bsp*}
-\begin{beweis}{Ableitung der Potenzfunktion}
+\begin{beweis}{Ableitung der Potenzfunktion}\index{Ableitungsregeln!Potenzfunktion!Beweis}
 \textbf{Behauptung:} Für $f(x) = x^n$ mit $n\in\mathds{N}\setminus\{0\}$ gilt $f'(x_0) = n\cdot x_0^{\,n-1}$.\\
 \textbf{Idee:} Man multipliziert $(x_0+h)^n$ mit dem binomischen Lehrsatz aus. Alle Terme ab $h^2$ enthalten nach der Division durch $h$ noch den Faktor $h$ und verschwinden im Grenzwert.\\
 \textbf{Beweis:} Nach dem binomischen Lehrsatz gilt
@@ -317,7 +317,7 @@ Der Differenzenquotient hat daher für $h\rightarrow 0$ keinen Grenzwert, die Fu
 Wenn die Funktion \(f\) in \(x_0\) differenzierbar ist, dann ist \(f\) in \(x_0\) auch stetig. Allerdings garantiert die Stetigkeit einer Funktion \(f\) in \(x_0\) nicht deren Differenzierbarkeit in \(x_0\). \\
 Es gibt Funktionen, die überall stetig sind und nirgends differenzierbar\footnote{Siehe die Weierstraß-Funktion.}.
 \end{b8d}
-\begin{beweis}{Differenzierbar impliziert stetig}
+\begin{beweis}{Differenzierbar impliziert stetig}\index{Differenzieren!Stetigkeit!Beweis}
 \textbf{Behauptung:} Ist $f$ in $x_0$ differenzierbar, so ist $f$ in $x_0$ stetig.\\
 \textbf{Beweis:} Für $h\neq 0$ gilt
 \[f(x_0+h) - f(x_0) = h\cdot\dfrac{f(x_0+h)-f(x_0)}{h}.\]
@@ -642,10 +642,10 @@ Kurz: \(\;f'(x_0)=0\) und \(f\) hat in \(x_0\) einen Wendepunkt.
 \right.
 \end{equation*} 
  \end{satz}
- \begin{satz}{Notwendige Bedingung für innere Extrempunkte}{}\index{Monotonie!Notwendige Bedingung}
+ \begin{satz}{Notwendige Bedingung für innere Extrempunkte}{}\index{Extrempunkt!notwendige Bedingung}\index{Monotonie!Notwendige Bedingung}
    Eine Funktion $f$ und ihre Ableitung $f'$ seien auf einem Intervall $I$ definiert. Dann gilt: \textcolor{red}{Hat} $f$ an einer inneren Stelle $x_0\in I$ einen \textcolor{red}{Extremwert}, so ist \textcolor{red}{$f'(x_0)=0$}
  \end{satz}
-\begin{beweis}{Notwendige Bedingung für Extrema}
+\begin{beweis}{Notwendige Bedingung für Extrema}\index{Extrempunkt!notwendige Bedingung!Beweis}
 \textbf{Behauptung:} Ist $f$ in $x_0$ differenzierbar und hat $f$ an der inneren Stelle $x_0$ einen Extremwert, so gilt $f'(x_0)=0$.\\
 \textbf{Idee:} Bei einem Hochpunkt sind die Sekantensteigungen links vom Hochpunkt nicht negativ und rechts davon nicht positiv. Der Grenzwert muss beides erfüllen.\\
 \textbf{Beweis} (für ein Maximum; ein Minimum folgt analog): Für alle $h$ mit hinreichend kleinem Betrag gilt $f(x_0+h)\leq f(x_0)$, also $f(x_0+h)-f(x_0)\leq 0$.
@@ -657,7 +657,7 @@ Da der Grenzwert bei beiden Annäherungen derselbe ist, folgt $f'(x_0) = 0$.\Bew
 \textbf{Die Umkehrung gilt nicht:} Für $f(x)=x^3$ ist $f'(0)=0$, aber $x_0=0$ ist kein Extremum (Terrassenpunkt). Die Bedingung ist notwendig, aber nicht hinreichend.
 \end{beweis}
 
- \begin{b8d}{Vorzeichenwechsel und Extrema}{}\index{Monotonie!Vorzeichenwechsel}
+ \begin{b8d}{Vorzeichenwechsel und Extrema}{}\index{Extrempunkt}\index{Hochpunkt}\index{Tiefpunkt}\index{Monotonie!Vorzeichenwechsel}
  Die Art der einzelnen Extrema lässt sich leicht durch die Vorzeichenwechsel (VZW) der Ableitung bestimmen. Dabei betrachtet man alle Stellen $x_i$ aus einer (hinreichend kleinen) Umgebung von $x_0$.
  \begin{itemize}
 \item Hochpunkt (HoP) $HoP(x_0|f(x_0))$ genau dann, wenn es einen VZW der Ableitung von \textcolor{red}{positiv nach negativ} gibt
@@ -2380,7 +2380,7 @@ In Kombination mit Potenzfunktionen wächst die $\ln{}$-Funktion langsamer als j
 \begin{satz}{Ableitung der $\ln$-Funktion}{} \index{Funktionen!Logarithmusfunktion!Ableitung}
 Die natürliche Logarithmusfunktion $f(x) = \ln{(x)}$ besitzt folgende Ableitung: $$f'(x) = \dfrac{1}{x}$$ für alle $x\in \mathds{R}^+$
 \end{satz}
-\begin{beweis}{Ableitung der Logarithmusfunktion}
+\begin{beweis}{Ableitung der Logarithmusfunktion}\index{Funktionen!Logarithmusfunktion!Ableitung!Beweis}
 \textbf{Behauptung:} $(\ln{(x)})' = \dfrac{1}{x}$ für $x>0$.\\
 \textbf{Voraussetzung:} $\ln$ ist differenzierbar (das wird hier als bekannt angenommen) und $(e^x)'=e^x$.\\
 \textbf{Beweis:} Für alle $x>0$ gilt $e^{\ln{(x)}} = x$. Beide Seiten werden nach $x$ abgeleitet, links mit der Kettenregel:
@@ -2808,7 +2808,7 @@ Die Integralfunktion $I_a$ der Funktion $f$ ist damit eine Stammfunktion von $f$
             limits={a, b},
             variable={x}]{f(x)} = [F(x)]_a^b = F(b) - F(a)$$}
  \end{satz}
-\begin{beweis}{Hauptsatz der Differential- und Integralrechnung}
+\begin{beweis}{Hauptsatz der Differential- und Integralrechnung}\index{Integral!Hauptsatz der Differential- und Integralrechnung!Beweis}
 \textbf{Behauptung:} Ist $f$ stetig auf $[r;s]$ und $I_a(x)=\integral[limits-mode=limits,limits={a, x}, variable={t}]{f(t)}$, so gilt $I_a'(x) = f(x)$.\\
 \textbf{Idee:} Der Zuwachs $I_a(x+h)-I_a(x)$ ist die Fläche eines schmalen Streifens der Breite $h$. Seine Höhe liegt zwischen dem kleinsten und dem größten Funktionswert auf dem Streifen, und beide rücken für $h\longrightarrow 0$ an $f(x)$ heran.\\
 \textbf{Beweis} (Anschauungsniveau, für $h>0$; für $h<0$ analog): Aus der Additivität der Flächenbilanz folgt
@@ -2818,7 +2818,7 @@ Da $f$ stetig ist, nimmt $f$ auf $[x;x+h]$ ein Minimum $m_h$ und ein Maximum $M_
 Wegen der Stetigkeit von $f$ gilt $m_h\longrightarrow f(x)$ und $M_h\longrightarrow f(x)$ für $h\longrightarrow 0$. Der Differenzenquotient ist eingeschlossen und strebt daher gegen $f(x)$. Also ist $I_a'(x)=f(x)$.\BeweisEnde\\
 \textbf{Grenze des Beweises:} Eine strenge Fassung braucht die Definition des Integrals über Ober- und Untersummen.
 \end{beweis}
-\begin{beweis}{Berechnung von Integralen mit einer Stammfunktion}
+\begin{beweis}{Berechnung von Integralen mit einer Stammfunktion}\index{Integral!Berechnung mit Stammfunktion}
 \textbf{Behauptung:} Ist $F$ eine Stammfunktion der stetigen Funktion $f$, so gilt $\integral[limits-mode=limits,limits={a, b}]{f(x)} = F(b)-F(a)$.\\
 \textbf{Beweis:} Nach dem Hauptsatz ist $I_a$ eine Stammfunktion von $f$. Zwei Stammfunktionen auf einem Intervall unterscheiden sich nur um eine Konstante, also gilt $F(x) = I_a(x)+c$. Damit ist
 \[F(b)-F(a) = \big(I_a(b)+c\big)-\big(I_a(a)+c\big) = I_a(b)-I_a(a) = I_a(b) - 0 = \integral[limits-mode=limits,limits={a, b}]{f(x)},\]
@@ -3444,7 +3444,7 @@ Damit hat die eng begrenzte Fläche einen unendlichen Flächeninhalt.
    Untersuchungen am Beispiel: \\[0.3cm]$f(x)= x+\dfrac{1}{4\sqrt{x}}$ \hspace{0.3cm} mit \hspace{0.3cm} $\mathds{D}= \mathds{R}^+$ \\[0.3cm] a) $\lim\limits_{z \longrightarrow 0^+} A(z) = \lim\limits_{z \longrightarrow 0^+}\integral[limits-mode=limits,limits={z, 1}]{x+\dfrac{1}{4\sqrt{x}}} = \lim\limits_{z \longrightarrow 0^+}\left[\dfrac{1}{2}x^2 + \dfrac{1}{2} \sqrt{x}\right]_z^1 = \lim\limits_{z \longrightarrow 0^+} \left(1-\dfrac{1}{2}z^2 - \dfrac{1}{2}\sqrt{z}\right)= 1$\\[0.3cm] Damit hat die Fläche für $z\longrightarrow 0$ den Wert $1$\\[0.3cm] b) $\lim\limits_{b \longrightarrow \infty} A(b) = \lim\limits_{b \longrightarrow \infty}\integral[limits-mode=limits,limits={1, b}]{\left(\left(x+\dfrac{1}{4\sqrt{x}}\right)-x\right)} = \lim\limits_{b \longrightarrow \infty}\integral[limits-mode=limits,limits={1, b}]{\dfrac{1}{4\sqrt{x}}} =\lim\limits_{b \longrightarrow \infty}  \left[\dfrac{1}{2} \sqrt{x}\right]_1^b $  \\[0.3cm] $=\lim\limits_{b \longrightarrow \infty} \left(\dfrac{1}{2} \sqrt{b} -\dfrac{1}{2}\right) = \infty$
 \end{rechnung}
 \section{Das Integral als Gesamtänderung einer Größe}
-\begin{defi}{Von der Änderungsrate zum Bestand}{}\index{Integral!Änderungsrate}
+\begin{defi}{Von der Änderungsrate zum Bestand}{}\index{Integral!Aenderungsrate@Änderungsrate}
     Gegeben ist eine in einem Intervall $I$ integrierbare Funktion $f:x\mapsto f(x)$. Beschreibt die Funktion $f$ im Intervall $I$ die lokale bzw. momentane Änderungsrate einer Größe, so entspricht das bestimmte Integral $\integral[limits-mode=limits,limits={a, b}, variable ={t}]{f(t)}$ mit $a,b \in I$ der Gesamtänderung dieser Größe im Intervall $I=[a;b]$.
 \end{defi}
 \section{Rotationskörper}
