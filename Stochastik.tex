@@ -23,6 +23,19 @@ Der axiomatische Aufbau der Wahrscheinlichkeitsrechnung geht auf den russischen 
         \item $P(A\cup B) = P(A) + P(B)$ für unvereinbare Ereignisse $A$ und $B$, also $A\cap B = \{\}$ (Additivität).
     \end{enumerate}
 \end{defi}
+\begin{beweis}{Folgerungen aus den Axiomen}
+\textbf{Behauptung:} Für beliebige Ereignisse $A$ und $B$ gilt
+\begin{enumerate}
+  \item $P(\{\,\}) = 0$,
+  \item $P(\overline{A}) = 1-P(A)$,
+  \item aus $A\subseteq B$ folgt $P(A)\leq P(B)$; insbesondere ist $0\leq P(A)\leq 1$,
+  \item $P(A\cup B) = P(A)+P(B)-P(A\cap B)$ (Additionssatz).
+\end{enumerate}
+\textbf{Beweis:} (1) Es gilt $\Omega=\Omega\cup\{\,\}$ mit unvereinbaren Ereignissen. Axiom 3 liefert $P(\Omega) = P(\Omega)+P(\{\,\})$, also $P(\{\,\})=0$.\\
+(2) $A$ und $\overline{A}$ sind unvereinbar und $A\cup\overline{A}=\Omega$. Mit den Axiomen 3 und 2 folgt $P(A)+P(\overline{A}) = P(\Omega) = 1$.\\
+(3) Für $A\subseteq B$ ist $B = A\cup(B\setminus A)$ mit unvereinbaren Teilen, also $P(B) = P(A)+P(B\setminus A)\geq P(A)$, da $P(B\setminus A)\geq 0$ (Axiom 1). Mit $B=\Omega$ folgt $P(A)\leq 1$.\\
+(4) Es gilt $A\cup B = A\cup(B\setminus A)$ und $B = (A\cap B)\cup(B\setminus A)$, jeweils mit unvereinbaren Teilen. Also ist $P(A\cup B) = P(A)+P(B\setminus A)$ und $P(B) = P(A\cap B)+P(B\setminus A)$. Subtrahiert man die zweite Gleichung von der ersten, folgt $P(A\cup B)-P(B) = P(A)-P(A\cap B)$.\BeweisEnde
+\end{beweis}
 \section{Bedingte Wahrscheinlichkeit}\index{Wahrscheinlichkeit!bedingte Wahrscheinlichkeit}
 Wahrscheinlichkeiten von Ereignissen können sich verändern, wenn bereits andere Ereignisse eingetreten sind. Um diesen Einfluss zu untersuchen, wird der Begriff der bedingten Wahrscheinlichkeit eingeführt.
 \begin{defi}{Die bedingte Wahrscheinlichkeit}{}
@@ -130,6 +143,52 @@ Für die Wahrscheinlichkeiten gilt damit folgendes: $$P(A) = \dfrac{2}{6} \hspac
   };
 \end{tikzpicture}}\\
 Die Wahrscheinlichkeit für das Ereignis $A\cap B$ entspricht demjenigen Ereignis, dass sowohl B als auch A eintritt. Das entspricht der Menge die nur aus der Augenzahl 3 besteht und damit der Wahrscheinlichkeit $P(A\cap B) = \dfrac{1}{6}$. Aus dem Baumdiagramm folgt damit: $$P(A\cap B) = P(B) \cdot P_{B}(A)$$ und dadurch $$P_{B}(A) = \dfrac{P(A\cap B)}{P(B)} = \dfrac{\dfrac{1}{6}}{\dfrac{4}{6}}= \dfrac{1}{6} \cdot \dfrac{6}{4} = \dfrac{1}{4}. $$
+\end{bsp}
+\section{Unabhängigkeit von Ereignissen}\index{Wahrscheinlichkeit!stochastische Unabhängigkeit}
+\begin{defi}{Stochastische Unabhängigkeit}{}
+Zwei Ereignisse $A$ und $B$ heißen \textbf{stochastisch unabhängig}, wenn
+\[P(A\cap B) = P(A)\cdot P(B)\]
+gilt. Andernfalls heißen sie \textbf{abhängig}.
+\end{defi}
+\begin{merke}{Unabhängigkeit und bedingte Wahrscheinlichkeit}{}
+Für $P(A)>0$ gilt: $A$ und $B$ sind genau dann unabhängig, wenn $P_A(B) = P(B)$ ist. Das Eintreten von $A$ ändert die Wahrscheinlichkeit von $B$ also nicht.\\
+Aus der Definition der bedingten Wahrscheinlichkeit folgt außerdem der \textbf{Multiplikationssatz} $P(A\cap B) = P(A)\cdot P_A(B)$.
+\end{merke}
+\begin{beweis}{Unabhängigkeit und bedingte Wahrscheinlichkeit}
+Es ist $P_A(B) = \dfrac{P(A\cap B)}{P(A)}$. Daher gilt $P_A(B) = P(B)\Longleftrightarrow P(A\cap B) = P(A)\cdot P(B)$ (Multiplikation mit $P(A)>0$ in beiden Richtungen).\BeweisEnde
+\end{beweis}
+\begin{b8d}{Unabhängig ist nicht dasselbe wie unvereinbar}{}
+Sind $A$ und $B$ unvereinbar mit $P(A)>0$ und $P(B)>0$, so gilt $P(A\cap B)=0\neq P(A)\cdot P(B)$. Unvereinbare Ereignisse mit positiver Wahrscheinlichkeit sind also immer \emph{abhängig}: Tritt $A$ ein, kann $B$ nicht mehr eintreten.
+\end{b8d}
+\begin{beweis}{Mit $A$ und $B$ sind auch $A$ und $\overline{B}$ unabhängig}
+Sind $A$ und $B$ unabhängig, so folgt mit $A = (A\cap B)\cup(A\cap\overline{B})$ (unvereinbare Teile)
+\[P(A\cap\overline{B}) = P(A)-P(A\cap B) = P(A)-P(A)\cdot P(B) = P(A)\cdot\big(1-P(B)\big) = P(A)\cdot P(\overline{B}).\]
+Also sind auch $A$ und $\overline{B}$ unabhängig. Vertauscht man die Rollen, folgt dasselbe für $\overline{A}$ und $B$, und nochmaliges Anwenden zeigt es für $\overline{A}$ und $\overline{B}$.\BeweisEnde
+\end{beweis}
+\begin{bsp}{Vierfeldertafel und Unabhängigkeit}{}
+An einer Schule fahren $60\,\%$ der Lernenden mit dem Rad ($R$), $50\,\%$ der Lernenden sind Jungen ($J$) und $36\,\%$ sind Jungen, die mit dem Rad fahren. Eine \textbf{Vierfeldertafel} ordnet die Wahrscheinlichkeiten der vier Kombinationen und ihrer Summen. Gegebene Werte stehen zuerst, der Rest folgt aus den Zeilen- und Spaltensummen:
+\begin{center}
+\begin{tabular}{c|c|c|c}
+ & $J$ & $\overline{J}$ & \\ \hline
+$R$ & $0{,}36$ & $0{,}24$ & $0{,}6$ \\ \hline
+$\overline{R}$ & $0{,}14$ & $0{,}26$ & $0{,}4$ \\ \hline
+ & $0{,}5$ & $0{,}5$ & $1$
+\end{tabular}
+\end{center}
+Prüfung auf Unabhängigkeit: $P(R)\cdot P(J) = 0{,}6\cdot 0{,}5 = 0{,}30\neq 0{,}36 = P(R\cap J)$. Die Ereignisse sind abhängig. Gleichwertig: $P_J(R)=\frac{0{,}36}{0{,}5} = 0{,}72\neq 0{,}6 = P(R)$.
+\end{bsp}
+\begin{satz}{Totale Wahrscheinlichkeit und Satz von Bayes}{}
+Für Ereignisse $A$ und $B$ mit $0<P(A)<1$ und $P(B)>0$ gilt
+\[P(B) = P(A)\cdot P_A(B)+P(\overline{A})\cdot P_{\overline{A}}(B)\qquad\text{und}\qquad P_B(A) = \dfrac{P(A)\cdot P_A(B)}{P(B)}.\]
+\end{satz}
+\begin{beweis}{Totale Wahrscheinlichkeit und Bayes}
+Es ist $B = (A\cap B)\cup(\overline{A}\cap B)$ mit unvereinbaren Teilen. Mit dem Multiplikationssatz folgt
+\[P(B) = P(A\cap B)+P(\overline{A}\cap B) = P(A)\cdot P_A(B)+P(\overline{A})\cdot P_{\overline{A}}(B).\]
+Für die zweite Formel gilt $P_B(A) = \dfrac{P(A\cap B)}{P(B)}$, und im Zähler steht nach dem Multiplikationssatz $P(A\cap B) = P(A)\cdot P_A(B)$.\BeweisEnde
+\end{beweis}
+\begin{bsp}{Umkehrung der Bedingung}{}
+Mit den Werten der Vierfeldertafel oben: $P(R) = P(J)\cdot P_J(R)+P(\overline{J})\cdot P_{\overline{J}}(R) = 0{,}5\cdot 0{,}72+0{,}5\cdot 0{,}48 = 0{,}6$. Wie groß ist der Anteil der Jungen unter den Radfahrenden?
+\[P_R(J) = \dfrac{P(J)\cdot P_J(R)}{P(R)} = \dfrac{0{,}5\cdot 0{,}72}{0{,}6} = 0{,}6\]
 \end{bsp}
 \section{Zufallsgrößen und deren Wahrscheinlichkeiten}
 \begin{defi}{Zufallsgrößen und Wahrscheinlichkeitsverteilung}{}\index{Zufallsgröße!Definition}
@@ -475,6 +534,12 @@ Aus der obigen Tabelle ist zu sehen, dass es 3  unterschiedliche Pfade für \(2\
     Gegeben ist eine Bernoulli-Kette der Länge \(n\) mit \(n \in \mathds{N}\setminus\{0\}\) und der Trefferwahrscheinlichkeit \(p\). Die Zufallsgröße \(X\) gibt die Anzahl der Treffer an. \\[0.2cm]
     Dann beträgt die Wahrscheinlichkeit für genau \(k\) Treffer mit \(k\in\{0;1;2;3;\ldots ; n\}\) \\ \(P(X=k) = \binom{n}{k}\cdot p^k \cdot \left(1-p\right)^{n-k}\)
 \end{satz}
+\begin{beweis}{Formel von Bernoulli}
+\textbf{Behauptung:} $P(X=k) = \binom{n}{k}\cdot p^k\cdot(1-p)^{n-k}$.\\
+\textbf{Beweis:} Jeder Pfad im Baumdiagramm der Bernoulli-Kette mit genau $k$ Treffern enthält $k$-mal die Wahrscheinlichkeit $p$ und $(n-k)$-mal die Wahrscheinlichkeit $1-p$. Nach der Pfadregel hat er unabhängig von der Reihenfolge die Wahrscheinlichkeit $p^k\cdot(1-p)^{n-k}$.\\
+Die Anzahl dieser Pfade ist die Anzahl der Möglichkeiten, aus den $n$ Versuchen die $k$ Versuche mit Treffer auszuwählen, also $\binom{n}{k}$. Die Pfade sind unvereinbar, ihre Wahrscheinlichkeiten werden addiert. Das ergibt die Behauptung.\BeweisEnde
+\end{beweis}
+
 \begin{defi}{Die Binomialverteilung}{}\index{Zufallsgröße!Binomialverteilung}
  Eine Zufallsgröße \(X\) heißt binomialverteilt oder \(B(n;p)\)-verteilt, wenn gilt:
  \begin{itemize}
@@ -679,6 +744,14 @@ also: „höchstens \(x\) Treffer“ (für jedes \(x\) aus der Liste).
          \item[Standardabweichung:]\(\sigma = \sqrt{n\cdot p \cdot q } = \sqrt{n\cdot p\cdot \left(1-p\right)}\) 
      \end{description} 
     \end{defi}
+\begin{exkurs}{Erwartungswert und Varianz der Binomialverteilung}
+\textbf{Behauptung:} Für $X\sim B(n;p)$ gilt $E(X)=n\cdot p$ und $Var(X)=n\cdot p\cdot(1-p)$.\\
+\textbf{Idee:} Man zerlegt $X$ in eine Summe von $n$ einfachen Zufallsgrößen.\\
+\textbf{Beweis:} Sei $X_i$ die Indikatorvariable des $i$-ten Versuchs: $X_i=1$ bei Treffer, sonst $X_i=0$. Dann ist $X=X_1+\ldots+X_n$ und
+\[E(X_i) = 1\cdot p+0\cdot(1-p) = p,\qquad Var(X_i) = E(X_i^2)-E(X_i)^2 = p-p^2 = p\cdot(1-p),\]
+denn wegen $X_i\in\{0;1\}$ ist $X_i^2=X_i$. Der Erwartungswert ist linear, also $E(X)=E(X_1)+\ldots+E(X_n)=n\cdot p$. Die $X_i$ sind unabhängig. Für unabhängige Zufallsgrößen addieren sich die Varianzen (dieser Satz wird hier ohne Beweis benutzt), also $Var(X) = n\cdot p\cdot(1-p)$.\BeweisEnde
+\end{exkurs}
+
     \begin{b8d}{}{}
 Werden aus einer großen Gesamtheit nur wenige Elemente ausgewählt, darf man die interessierenden Wahrscheinlichkeiten näherungsweise mit der Bernoulli'schen Formel berechnen.
     \end{b8d}
