@@ -238,4 +238,58 @@ Die Wartezeit $X$ (in Minuten) auf einen Bus wird durch die Dichtefunktion $f$ m
 \end{enumerate}
 \end{uebung}
 
+\Uebungsabschnitt{Argumentieren und Beweisen}
+
+\begin{uebung}*{Wahr oder falsch?}
+Entscheiden Sie, ob die Aussage wahr oder falsch ist. Begründen Sie eine wahre Aussage; widerlegen Sie eine falsche durch ein Gegenbeispiel.
+\begin{enumerate}[label=\alph*)]
+  \item Unvereinbare Ereignisse mit positiver Wahrscheinlichkeit sind stochastisch unabhängig.
+  \item Für beliebige Ereignisse $A$ und $B$ gilt $P(A\cup B)=P(A)+P(B)$.
+  \item Sind $A$ und $B$ stochastisch unabhängig, so sind auch $\overline{A}$ und $\overline{B}$ stochastisch unabhängig.
+  \item Der Erwartungswert einer binomialverteilten Zufallsgröße ist stets eine ganze Zahl.
+  \item Gilt $P(A\cap B)>0$ und $P_A(B)=P_B(A)$, so ist $P(A)=P(B)$.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Gegenereignisse und Durchschnitte}
+Gegeben sind beliebige Ereignisse $A$ und $B$.
+\begin{enumerate}[label=\alph*)]
+  \item Beweisen Sie: $P(A\cap\overline{B})=P(A)-P(A\cap B)$.
+  \item Begründen Sie $\overline{A}\cap\overline{B}=\overline{A\cup B}$ und beweisen Sie damit $P(\overline{A}\cap\overline{B})=1-P(A\cup B)$.
+  \item Folgern Sie $P(\overline{A}\cap\overline{B})=1-P(A)-P(B)+P(A\cap B)$.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Unabhängigkeit beim Würfeln}
+Zwei faire Würfel werden gleichzeitig geworfen. Betrachtet werden die Ereignisse $B$: \glqq Der erste Würfel zeigt eine $6$\grqq, $A$: \glqq Die Augensumme ist gerade\grqq, $C$: \glqq Die Augensumme ist $7$\grqq{} und $D$: \glqq Die Augensumme ist $12$\grqq.
+\begin{enumerate}[label=\alph*)]
+  \item Untersuchen Sie, ob $A$ und $B$, $C$ und $B$ sowie $D$ und $B$ jeweils stochastisch unabhängig sind.
+  \item Begründen Sie ohne Rechnung, warum die Augenzahl des ersten Würfels keine Information über das Eintreten von $C$ liefert.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Wahrscheinlich krank?}
+Eine Krankheit tritt bei $1\,\%$ der Bevölkerung auf. Ein Test erkennt Kranke mit $95\,\%$ Wahrscheinlichkeit (positives Ergebnis) und zeigt bei Gesunden mit $10\,\%$ Wahrscheinlichkeit fälschlich ein positives Ergebnis.
+\begin{enumerate}[label=\alph*)]
+  \item Berechnen Sie die Wahrscheinlichkeit dafür, dass eine Person mit positivem Testergebnis tatsächlich krank ist. Geben Sie das Ergebnis als gekürzten Bruch an und runden Sie auf ganze Prozent.
+  \item Das Ergebnis aus a) überrascht viele. Erläutern Sie es, indem Sie eine Gruppe von $1000$ Personen betrachten.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Summe der Binomialwahrscheinlichkeiten}
+\begin{enumerate}[label=\alph*)]
+  \item Beweisen Sie mit dem binomischen Lehrsatz: Für alle $n\in\mathds{N}\setminus\{0\}$ und $p\in[0;1]$ gilt
+  \[\sum_{k=0}^{n}\binom{n}{k}\,p^k\,(1-p)^{n-k}=1.\]
+  \item Erläutern Sie, was diese Gleichung für eine binomialverteilte Zufallsgröße $X$ bedeutet, und folgern Sie $P(X\geq 1)=1-(1-p)^n$.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}{Fehler im \glqq Beweis\grqq}
+Eine Schülerin behauptet: \glqq Bei sechs Würfen eines fairen Würfels erscheint mit Sicherheit mindestens eine $6$, denn $6\cdot\frac{1}{6}=1$.\grqq
+\begin{enumerate}[label=\alph*)]
+  \item Erläutern Sie den Fehler in der Argumentation.
+  \item Geben Sie die richtige Wahrscheinlichkeit für \glqq mindestens eine $6$ in sechs Würfen\grqq{} an und berechnen Sie sie.
+\end{enumerate}
+\end{uebung}
+
 \UebungskapitelEnde

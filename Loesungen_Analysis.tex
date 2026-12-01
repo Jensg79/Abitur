@@ -1,5 +1,5 @@
 % =====================================================================
-% Lösungsteil zu Kapitel 1 (Analysis) – Lösungen zu Ü 1.1 bis Ü 1.38
+% Lösungsteil zu Kapitel 1 (Analysis) – Lösungen zu Ü 1.1 bis Ü 1.46
 % Steht am Ende des Buches hinter dem Anhang.
 % Alle Ergebnisse wurden mit SymPy nachgerechnet.
 % =====================================================================
@@ -759,6 +759,89 @@ Produkt- und Kettenregel:
   Das Fahrzeug passt in beiden Modellen durch den Tunnel.
   \item $p(x) = 3\Longleftrightarrow x^2 = 4\Longleftrightarrow x = \pm 2$: Breite $4\,\text{m}$.\\
   $k(x) = 3\Longleftrightarrow\cos{\left(\frac{\pi}{8}x\right)} = 0{,}75\Longleftrightarrow x = \pm\frac{8}{\pi}\arccos{(0{,}75)}\approx\pm 1{,}84$: Breite etwa $3{,}68\,\text{m}$.
+\end{enumerate}
+\end{loesung}
+
+\Uebungsabschnitt{Argumentieren und Beweisen}
+
+\begin{loesung}{1.39}{Wahr oder falsch?}
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Falsch.} Gegenbeispiel $f(x)=|x|$: stetig in $x_0=0$, aber dort nicht differenzierbar (die Grenzwerte des Differenzenquotienten sind $-1$ und $+1$, vgl. Beispiel zur Differenzierbarkeit im Kapitel Analysis).
+  \item \textbf{Falsch.} Gegenbeispiel $f(x)=x^3$: $f'(0)=0$, aber $f'(x)=3x^2\geq 0$ wechselt das Vorzeichen nicht, $f$ ist streng monoton wachsend und hat keinen Extremwert (Terrassenpunkt). Die Bedingung ist notwendig, aber nicht hinreichend.
+  \item \textbf{Wahr} (Satz \glqq Bedingung für die Monotonie\grqq). Begründung mit dem Mittelwertsatz (Vertiefung, im Skript nicht bewiesen): Für $x_1<x_2$ in $I$ gibt es ein $\xi\in\,]x_1;x_2[$ mit $f(x_2)-f(x_1) = f'(\xi)\cdot(x_2-x_1)>0$, also $f(x_1)<f(x_2)$.
+  \item \textbf{Wahr.} Für $f(x)=ax^3+bx^2+cx+d$ mit $a\neq 0$ ist $f''(x)=6ax+2b$ eine lineare Funktion mit Steigung $6a\neq 0$. Sie hat genau eine Nullstelle $x_W=-\frac{b}{3a}$ und wechselt dort das Vorzeichen. Also gibt es genau eine Wendestelle.
+  \item \textbf{Falsch.} Gegenbeispiel: $-1<1$, aber $f(-1)=-1<1=f(1)$. Eine streng monoton fallende Funktion würde $f(-1)>f(1)$ verlangen. Auf jedem der Teilintervalle $]-\infty;0[$ und $]0;\infty[$ fällt $f$ streng, aber nicht auf der Vereinigung.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{1.40}{Ableitungen mit der h-Methode beweisen}
+\begin{enumerate}[label=\alph*)]
+  \item Mit $(x_0+h)^3 = x_0^3+3x_0^2h+3x_0h^2+h^3$ gilt für $h\neq 0$
+  \[\dfrac{(x_0+h)^3-x_0^3}{h} = \dfrac{3x_0^2h+3x_0h^2+h^3}{h} = 3x_0^2+3x_0h+h^2\ \longrightarrow\ 3x_0^2\quad(h\longrightarrow 0).\]
+  \item Erweitern mit $\sqrt{x_0+h}+\sqrt{x_0}$ und dritte binomische Formel:
+  \[\dfrac{\sqrt{x_0+h}-\sqrt{x_0}}{h} = \dfrac{(x_0+h)-x_0}{h\cdot\left(\sqrt{x_0+h}+\sqrt{x_0}\right)} = \dfrac{1}{\sqrt{x_0+h}+\sqrt{x_0}}\ \longrightarrow\ \dfrac{1}{2\sqrt{x_0}}\quad(h\longrightarrow 0),\]
+  denn die Wurzelfunktion ist stetig und $\sqrt{x_0}>0$.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{1.41}{Extremum einer Parabel}
+\begin{enumerate}[label=\alph*)]
+  \item $f'(x) = 2ax+b$. Nach der notwendigen Bedingung kommt nur $f'(x)=0$ in Frage: $2ax+b=0\Longleftrightarrow x_s=-\dfrac{b}{2a}$, genau eine Lösung wegen $a\neq 0$. Dort liegt ein Extrempunkt, wie b) zeigt. Es gibt also genau einen.
+  \item Es ist $f'(x) = 2a\cdot(x-x_s)$.
+  \begin{itemize}
+    \item $a>0$: Für $x<x_s$ ist $f'(x)<0$, für $x>x_s$ ist $f'(x)>0$. Vorzeichenwechsel von $-$ nach $+$: Tiefpunkt.
+    \item $a<0$: Die Vorzeichen kehren sich um, Vorzeichenwechsel von $+$ nach $-$: Hochpunkt.
+  \end{itemize}
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{1.42}{Symmetrie und Ableitung}
+\begin{enumerate}[label=\alph*)]
+  \item $f$ gerade heißt $f(-x)=f(x)$ für alle $x$. Ableiten beider Seiten, links mit der Kettenregel (innere Ableitung $-1$):
+  \[f'(-x)\cdot(-1) = f'(x)\quad\Longrightarrow\quad f'(-x) = -f'(x).\]
+  Also ist $f'$ ungerade.
+  \item Mit $x=0$ in a): $f'(0) = -f'(0)\Longrightarrow 2f'(0)=0\Longrightarrow f'(0)=0$. Die Tangente im Punkt $(0|f(0))$ hat die Steigung $0$, sie ist waagrecht.
+  \item $f(-x)=-f(x)$. Ableiten: $f'(-x)\cdot(-1) = -f'(x)\Longrightarrow f'(-x)=f'(x)$. Also ist $f'$ gerade.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{1.43}{Eine Aussage für alle Parameterwerte}
+\begin{enumerate}[label=\alph*)]
+  \item $f_a'(x) = 3x^2-3a^2 = 3\cdot(x-a)\cdot(x+a)$. Wegen $a>0$ sind $-a\neq a$ die einzigen Nullstellen von $f_a'$. Vorzeichen von $f_a'$:
+  \begin{itemize}
+    \item $x<-a$: beide Faktoren negativ, $f_a'(x)>0$,
+    \item $-a<x<a$: $(x-a)<0$ und $(x+a)>0$, also $f_a'(x)<0$,
+    \item $x>a$: beide Faktoren positiv, $f_a'(x)>0$.
+  \end{itemize}
+  Bei $-a$ wechselt das Vorzeichen von $+$ nach $-$ (Hochpunkt), bei $a$ von $-$ nach $+$ (Tiefpunkt). Weitere Extremstellen gibt es nicht. Mit $f_a(-a) = -a^3+3a^3 = 2a^3$ und $f_a(a)=a^3-3a^3=-2a^3$:
+  \[HoP(-a|2a^3),\qquad TiP(a|-2a^3).\]
+  \item Für den Hochpunkt gilt $x=-a$ und $y=2a^3$. Wegen $a=-x$ ist $y = 2\cdot(-x)^3 = -2x^3$. Die Hochpunkte liegen auf dem Graphen von $y=-2x^3$ mit $x<0$.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{1.44}{Integral einer ungeraden Funktion}
+\begin{enumerate}[label=\alph*)]
+  \item Nach der Regel für Stammfunktionen von Potenzfunktionen (und Summen) ist
+  \[F(x) = \sum_{k=0}^{n}\dfrac{a_k}{2k+2}\,x^{2k+2}\]
+  eine Stammfunktion von $f$. Sie enthält nur gerade Potenzen, also gilt $F(-c)=F(c)$. Damit ist
+  \[\integral[limits-mode=limits,limits={-c, c}]{f(x)} = F(c)-F(-c) = 0.\]
+  \item $G_f$ ist punktsymmetrisch zum Ursprung. Die Fläche zwischen $G_f$ und der $x$-Achse im Intervall $[-c;0]$ geht durch Spiegelung am Ursprung in die Fläche über $[0;c]$ über. Beide haben denselben Inhalt, liegen aber auf verschiedenen Seiten der $x$-Achse und gehen daher mit entgegengesetztem Vorzeichen in die Flächenbilanz ein. Die Summe ist $0$.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{1.45}{Fehler im \glqq Beweis\grqq}
+\begin{enumerate}[label=\alph*)]
+  \item Der Integrand $\frac{1}{x^2}$ ist für alle $x\neq 0$ positiv. Eine Fläche unterhalb eines Graphen, der oberhalb der $x$-Achse liegt, kann nicht negativ sein. Das Ergebnis $-2$ ist daher unmöglich.
+  \item Der Satz zur Berechnung von Integralen verlangt, dass $f$ auf dem Intervall $[a;b]=[-1;1]$ stetig ist. Der Integrand hat bei $x=0$ eine Polstelle und ist dort nicht definiert, die Stammfunktion $-\frac{1}{x}$ ebenso. Man hat \glqq über die Polstelle hinweg\grqq{} eingesetzt. Tatsächlich ist der Flächeninhalt unbeschränkt, das uneigentliche Integral divergiert (z.\,B. $\integral[limits-mode=limits,limits={\varepsilon, 1}]{\frac{1}{x^2}} = \frac{1}{\varepsilon}-1\longrightarrow\infty$ für $\varepsilon\longrightarrow 0^+$).
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{1.46}{Beispiele beweisen nichts}
+\begin{enumerate}[label=\alph*)]
+  \item Produktregel $(u\cdot v)' = u'\cdot v+u\cdot v'$ mit $u=x^2$ bzw. $u=x^3$ und $v=x$:
+  \[(x^3)' = (x^2\cdot x)' = 2x\cdot x+x^2\cdot 1 = 3x^2,\qquad(x^4)' = (x^3\cdot x)' = 3x^2\cdot x+x^3\cdot 1 = 4x^3.\]
+  \item Vermutung: $(x^n)' = n\cdot x^{n-1}$.
+  \item Zwei (oder auch hundert) nachgerechnete Fälle sagen nichts über alle $n$ aus; das wäre ein \glqq Beweis durch Beispiel\grqq. Ein Beweis für beliebiges $n$ steht im Kapitel Analysis (Beweis \glqq Ableitung der Potenzfunktion\grqq): Er multipliziert $(x_0+h)^n$ mit dem binomischen Lehrsatz aus.
 \end{enumerate}
 \end{loesung}
 

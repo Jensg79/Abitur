@@ -410,4 +410,75 @@ Für den Querschnitt eines Tunnels werden zwei Modelle verglichen ($x$ und $y$ i
 \end{enumerate}
 \end{uebung}
 
+\Uebungsabschnitt{Argumentieren und Beweisen}
+
+\begin{uebung}*{Wahr oder falsch?}
+Entscheiden Sie, ob die Aussage wahr oder falsch ist. Begründen Sie eine wahre Aussage; widerlegen Sie eine falsche durch ein Gegenbeispiel.
+\begin{enumerate}[label=\alph*)]
+  \item Jede stetige Funktion ist differenzierbar.
+  \item Gilt $f'(x_0)=0$, so hat $f$ in $x_0$ einen Extremwert.
+  \item Gilt $f'(x)>0$ für alle $x$ eines Intervalls $I$, so ist $f$ in $I$ streng monoton wachsend.
+  \item Jede ganzrationale Funktion dritten Grades hat genau eine Wendestelle.
+  \item Die Funktion $f$ mit $f(x)=\frac{1}{x}$ ist auf $\mathds{R}\setminus\{0\}$ streng monoton fallend.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Ableitungen mit der h-Methode beweisen}
+Beweisen Sie mithilfe der h-Methode an einer beliebigen Stelle $x_0$:
+\begin{enumerate}[label=\alph*)]
+  \item Die Funktion $f$ mit $f(x)=x^3$ hat die Ableitung $f'(x_0)=3x_0^2$.
+  \item Die Funktion $g$ mit $g(x)=\sqrt{x}$ hat für $x_0>0$ die Ableitung $g'(x_0)=\dfrac{1}{2\sqrt{x_0}}$. (Hinweis: Erweitern Sie den Differenzenquotienten mit $\sqrt{x_0+h}+\sqrt{x_0}$.)
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Extremum einer Parabel}
+Gegeben ist $f$ mit $f(x)=ax^2+bx+c$, $a\neq 0$ und $\mathds{D}_f=\mathds{R}$.
+\begin{enumerate}[label=\alph*)]
+  \item Beweisen Sie, dass $G_f$ genau einen Extrempunkt besitzt, und geben Sie seine $x$-Koordinate in Abhängigkeit von $a$ und $b$ an.
+  \item Beweisen Sie: Für $a<0$ ist der Extrempunkt ein Hochpunkt, für $a>0$ ein Tiefpunkt.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Symmetrie und Ableitung}
+Die Funktion $f$ sei auf $\mathds{R}$ differenzierbar.
+\begin{enumerate}[label=\alph*)]
+  \item Beweisen Sie: Ist $f$ gerade, so ist $f'$ ungerade. (Hinweis: Leiten Sie $f(-x)=f(x)$ mit der Kettenregel ab.)
+  \item Folgern Sie aus a): Der Graph einer geraden differenzierbaren Funktion hat an der Stelle $x=0$ eine waagrechte Tangente.
+  \item Beweisen Sie: Ist $f$ ungerade, so ist $f'$ gerade.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Eine Aussage für alle Parameterwerte}
+Für $a>0$ ist die Funktion $f_a$ gegeben durch $f_a(x)=x^3-3a^2x$ mit $\mathds{D}_{f_a}=\mathds{R}$.
+\begin{enumerate}[label=\alph*)]
+  \item Beweisen Sie, dass $G_{f_a}$ für jedes $a>0$ genau einen Hochpunkt und genau einen Tiefpunkt besitzt, und bestimmen Sie deren Koordinaten in Abhängigkeit von $a$.
+  \item Bestimmen Sie eine Gleichung der Kurve, auf der alle Hochpunkte liegen.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Integral einer ungeraden Funktion}
+\begin{enumerate}[label=\alph*)]
+  \item Beweisen Sie für eine ungerade ganzrationale Funktion $f$ mit $f(x)=\sum\limits_{k=0}^{n}a_k\,x^{2k+1}$ und beliebiges $c>0$:
+  \[\integral[limits-mode=limits,limits={-c, c}]{f(x)} = 0.\]
+  \item Begründen Sie anschaulich, warum diese Aussage für jede ungerade stetige Funktion gilt.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Fehler im \glqq Beweis\grqq}
+Ein Schüler rechnet:
+\[\integral[limits-mode=limits,limits={-1, 1}]{\dfrac{1}{x^2}} = \left[-\dfrac{1}{x}\right]_{-1}^{1} = \left(-\dfrac{1}{1}\right)-\left(-\dfrac{1}{-1}\right) = -1-1 = -2.\]
+\begin{enumerate}[label=\alph*)]
+  \item Begründen Sie ohne Rechnung, dass das Ergebnis nicht stimmen kann.
+  \item Geben Sie an, welche Voraussetzung des Satzes zur Berechnung von Integralen verletzt ist.
+\end{enumerate}
+\end{uebung}
+
+\begin{uebung}*{Beispiele beweisen nichts}
+\begin{enumerate}[label=\alph*)]
+  \item Zeigen Sie mit der Produktregel und $x^3=x^2\cdot x$ sowie $x^4=x^3\cdot x$: $(x^3)'=3x^2$ und $(x^4)'=4x^3$. Verwenden Sie dabei $(x^2)'=2x$.
+  \item Formulieren Sie eine Vermutung für $(x^n)'$ mit $n\in\mathds{N}\setminus\{0\}$.
+  \item Erläutern Sie, warum a) die Vermutung aus b) noch nicht beweist, und nennen Sie einen Beweis aus diesem Skript.
+\end{enumerate}
+\end{uebung}
+
 \UebungskapitelEnde
