@@ -1,5 +1,5 @@
 % =====================================================================
-% Lösungsteil zu Kapitel 3 (Stochastik) – Lösungen zu Ü 3.1 bis Ü 3.22
+% Lösungsteil zu Kapitel 3 (Stochastik) – Lösungen zu Ü 3.1 bis Ü 3.28
 % Steht am Ende des Buches hinter dem Anhang.
 % Alle Ergebnisse wurden mit SymPy/SciPy nachgerechnet.
 % =====================================================================
@@ -400,6 +400,65 @@ $X$: Anzahl der erscheinenden Fluggäste. Da jeder Gast unabhängig mit gleicher
   Die mittlere Wartezeit beträgt $\frac{4}{3}\,\text{min} = 1\,\text{min}\ 20\,\text{s}$.
   \item \[P(X\leq m) = \dfrac{1}{2}m-\dfrac{1}{16}m^2 = \dfrac{1}{2}\quad\Longleftrightarrow\quad m^2-8m+8 = 0\quad\Longleftrightarrow\quad m = 4\pm 2\sqrt{2}\]
   Nur $m = 4-2\sqrt{2}\approx 1{,}17$ liegt in $[0;4]$. In der Hälfte aller Fälle wartet man höchstens etwa $1{,}17$ Minuten.
+\end{enumerate}
+\end{loesung}
+
+\Uebungsabschnitt{Argumentieren und Beweisen}
+
+\begin{loesung}{3.23}{Wahr oder falsch?}
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Falsch.} Sind $A$ und $B$ unvereinbar, ist $P(A\cap B)=0$; bei $P(A)>0$ und $P(B)>0$ ist aber $P(A)\cdot P(B)>0$. Beispiel: Würfel, $A=\{1\}$, $B=\{2\}$: $P(A\cap B)=0\neq\frac{1}{36}=P(A)\cdot P(B)$.
+  \item \textbf{Falsch.} Würfel, $A=\{1;2\}$, $B=\{2;3\}$: $P(A\cup B)=P(\{1;2;3\})=\frac{1}{2}$, aber $P(A)+P(B)=\frac{2}{3}$. Die Formel gilt nur für unvereinbare Ereignisse; allgemein gilt der Additionssatz.
+  \item \textbf{Wahr.} Das wurde im Abschnitt \glqq Unabhängigkeit von Ereignissen\grqq{} bewiesen: Aus der Unabhängigkeit von $A$ und $B$ folgt die von $A$ und $\overline{B}$, daraus die von $\overline{B}$ und $A$ und wiederholt die von $\overline{B}$ und $\overline{A}$.
+  \item \textbf{Falsch.} $X\sim B(10;0{,}25)$ hat $E(X)=10\cdot 0{,}25=2{,}5$.
+  \item \textbf{Wahr.} Es ist $P_A(B)=\frac{P(A\cap B)}{P(A)}$ und $P_B(A)=\frac{P(A\cap B)}{P(B)}$. Wegen $P(A\cap B)>0$ (und damit $P(A),P(B)>0$) folgt aus der Gleichheit der Brüche $P(A)=P(B)$.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{3.24}{Gegenereignisse und Durchschnitte}
+\begin{enumerate}[label=\alph*)]
+  \item $A=(A\cap B)\cup(A\cap\overline{B})$ mit unvereinbaren Teilen. Axiom 3: $P(A)=P(A\cap B)+P(A\cap\overline{B})$. Umstellen ergibt die Behauptung.
+  \item Ein Ergebnis liegt in $\overline{A}\cap\overline{B}$ genau dann, wenn es weder in $A$ noch in $B$ liegt, also genau dann, wenn es nicht in $A\cup B$ liegt. Damit $\overline{A}\cap\overline{B}=\overline{A\cup B}$ und mit der Gegenwahrscheinlichkeit $P(\overline{A}\cap\overline{B})=P(\overline{A\cup B})=1-P(A\cup B)$.
+  \item Additionssatz $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ in b) einsetzen:
+  \[P(\overline{A}\cap\overline{B}) = 1-\big(P(A)+P(B)-P(A\cap B)\big) = 1-P(A)-P(B)+P(A\cap B).\]
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{3.25}{Unabhängigkeit beim Würfeln}
+Grundmenge: $36$ gleich wahrscheinliche Paare, $P(B)=\frac{6}{36}=\frac{1}{6}$.
+\begin{enumerate}[label=\alph*)]
+  \item \begin{itemize}
+    \item $A$ und $B$: $P(A)=\frac{18}{36}=\frac{1}{2}$. $A\cap B$: erster Wurf $6$ und zweiter Wurf gerade (drei Möglichkeiten), $P(A\cap B)=\frac{3}{36}=\frac{1}{12}=\frac{1}{2}\cdot\frac{1}{6}$. \textbf{Unabhängig.}
+    \item $C$ und $B$: $P(C)=\frac{6}{36}=\frac{1}{6}$. $C\cap B=\{(6|1)\}$, $P(C\cap B)=\frac{1}{36}=\frac{1}{6}\cdot\frac{1}{6}$. \textbf{Unabhängig.}
+    \item $D$ und $B$: $D=\{(6|6)\}$, $P(D)=\frac{1}{36}$ und $D\cap B=D$, also $P(D\cap B)=\frac{1}{36}\neq\frac{1}{36}\cdot\frac{1}{6}$. \textbf{Abhängig.}
+  \end{itemize}
+  \item Zu jeder Augenzahl des ersten Würfels gibt es genau eine Augenzahl des zweiten Würfels, die die Summe $7$ ergibt. Nach dem ersten Wurf ist $C$ daher immer mit Wahrscheinlichkeit $\frac{1}{6}$ erreichbar, gleichgültig, was gewürfelt wurde. Bei $D$ ist das anders: Nur nach einer $6$ im ersten Wurf ist die Augensumme $12$ überhaupt möglich.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{3.26}{Wahrscheinlich krank?}
+$K$: \glqq krank\grqq, $T$: \glqq Test positiv\grqq. Gegeben: $P(K)=0{,}01$, $P_K(T)=0{,}95$, $P_{\overline{K}}(T)=0{,}1$.
+\begin{enumerate}[label=\alph*)]
+  \item Totale Wahrscheinlichkeit: $P(T)=0{,}01\cdot 0{,}95+0{,}99\cdot 0{,}1=0{,}0095+0{,}099=0{,}1085$. Satz von Bayes:
+  \[P_T(K)=\dfrac{P(K)\cdot P_K(T)}{P(T)}=\dfrac{0{,}0095}{0{,}1085}=\dfrac{95}{1085}=\dfrac{19}{217}\approx 9\,\%\]
+  \item Von $1000$ Personen sind im Mittel $10$ krank, davon werden $9{,}5$ positiv getestet. Von den $990$ Gesunden werden $99$ fälschlich positiv getestet. Unter den etwa $108{,}5$ positiven Ergebnissen sind nur $9{,}5$ echt: $\frac{9{,}5}{108{,}5}\approx 9\,\%$. Die vielen Gesunden erzeugen mehr falsch positive Tests, als es Kranke gibt.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{3.27}{Summe der Binomialwahrscheinlichkeiten}
+\begin{enumerate}[label=\alph*)]
+  \item Binomischer Lehrsatz $(u+v)^n=\sum\limits_{k=0}^{n}\binom{n}{k}u^kv^{n-k}$ mit $u=p$ und $v=1-p$:
+  \[\sum_{k=0}^{n}\binom{n}{k}p^k(1-p)^{n-k} = \big(p+(1-p)\big)^n = 1^n = 1.\]
+  \item Die Summe links ist $\sum_{k=0}^{n}P(X=k)$: $X$ nimmt mit Sicherheit einen der Werte $0;\ldots;n$ an. Die Gleichung ist die Normierung (Axiom 2) der Binomialverteilung. Daraus folgt
+  \[P(X\geq 1) = 1-P(X=0) = 1-\binom{n}{0}p^0(1-p)^n = 1-(1-p)^n.\]
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{3.28}{Fehler im \glqq Beweis\grqq}
+\begin{enumerate}[label=\alph*)]
+  \item Die Wahrscheinlichkeiten der Ereignisse \glqq im $i$-ten Wurf eine $6$\grqq{} dürfen nur addiert werden, wenn die Ereignisse unvereinbar sind. Das sind sie hier nicht: Es können auch mehrere Sechsen fallen. Die Summe zählt solche Ergebnisse mehrfach (Additionssatz: der Durchschnitt wird abgezogen). $6\cdot\frac{1}{6}=1$ ist deshalb nur eine obere Schranke.
+  \item Gegenereignis \glqq keine $6$ in sechs Würfen\grqq{}: Bernoulli-Kette mit $n=6$, $p=\frac{1}{6}$ und $X=0$:
+  \[P(X\geq 1) = 1-P(X=0) = 1-\left(\dfrac{5}{6}\right)^6\approx 1-0{,}335 = 0{,}665.\]
 \end{enumerate}
 \end{loesung}
 

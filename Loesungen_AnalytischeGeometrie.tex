@@ -1,5 +1,5 @@
 % =====================================================================
-% Lösungsteil zu Kapitel 2 (Analytische Geometrie) – Lösungen zu Ü 2.1 bis Ü 2.22
+% Lösungsteil zu Kapitel 2 (Analytische Geometrie) – Lösungen zu Ü 2.1 bis Ü 2.28
 % Steht am Ende des Buches hinter dem Anhang.
 % Alle Ergebnisse wurden mit SymPy nachgerechnet.
 % =====================================================================
@@ -362,6 +362,62 @@ Normalenvektoren: $\vv{n}_E = \begin{pmatrix} 2\\ 1\\ 1\end{pmatrix}$, $\vv{n}_F
   Reflektierter Strahl $r: \vv{X} = \begin{pmatrix} 3\\ 3\\ 0\end{pmatrix}+\mu\cdot\begin{pmatrix} 1\\ 1\\ 2\end{pmatrix}$. Wand: $3+\mu = 6\Longleftrightarrow\mu = 3$, also $W(6|6|6)$.
   \item Winkel zwischen Gerade und Ebene mit $\vv{n} = \begin{pmatrix} 0\\ 0\\ 1\end{pmatrix}$:
   \[\sin{\alpha} = \dfrac{|\vv{u}\circ\vv{n}|}{|\vv{u}|\cdot|\vv{n}|} = \dfrac{2}{\sqrt{6}}\quad\Longrightarrow\quad\alpha\approx 54{,}7^\circ\]
+\end{enumerate}
+\end{loesung}
+
+\Uebungsabschnitt{Argumentieren und Beweisen}
+
+\begin{loesung}{2.23}{Wahr oder falsch?}
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Falsch.} $\vv{a}=\begin{pmatrix}1\\0\\0\end{pmatrix}$, $\vv{b}=\begin{pmatrix}0\\1\\0\end{pmatrix}$: $\vv{a}\circ\vv{b}=0$, aber beide Vektoren sind vom Nullvektor verschieden (sie sind orthogonal).
+  \item \textbf{Wahr.} Der Betrag $|\vv{a}\times\vv{b}|$ ist der Flächeninhalt des aufgespannten Parallelogramms. Ist er $0$, so ist das Parallelogramm entartet: $\vv{a}$ und $\vv{b}$ liegen auf einer Geraden oder einer von beiden ist der Nullvektor. In beiden Fällen sind sie linear abhängig.
+  \item \textbf{Falsch.} Windschiefe Geraden, z.\,B. $g: \vv{X}=\lambda\begin{pmatrix}1\\0\\0\end{pmatrix}$ und $h: \vv{X}=\begin{pmatrix}0\\0\\1\end{pmatrix}+\mu\begin{pmatrix}0\\1\\0\end{pmatrix}$: Die dritte Koordinate ist bei $g$ stets $0$, bei $h$ stets $1$, also kein gemeinsamer Punkt. Die Richtungsvektoren sind nicht parallel.
+  \item \textbf{Wahr.} Für jeden Richtungsvektor $\vv{u}$ in $E$ gilt $\vv{n}\circ\vv{u}=0$, also auch $(-2\vv{n})\circ\vv{u}=-2\cdot(\vv{n}\circ\vv{u})=0$. Außerdem ist $-2\vv{n}\neq\vv{o}$.
+  \item \textbf{Falsch.} $E_1: x_1=0$ und $E_2: x_2=0$ stehen beide senkrecht auf $E_3: x_3=0$ (die Normalenvektoren $\begin{pmatrix}1\\0\\0\end{pmatrix}$, $\begin{pmatrix}0\\1\\0\end{pmatrix}$ und $\begin{pmatrix}0\\0\\1\end{pmatrix}$ sind paarweise orthogonal). $E_1$ und $E_2$ schneiden sich aber in der $x_3$-Achse.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{2.24}{Raute}
+\begin{enumerate}[label=\alph*)]
+  \item Im Parallelogramm ist $\vv{BC}=\vv{AD}=\vv{b}$. Vektorketten: $\vv{AC}=\vv{AB}+\vv{BC}=\vv{a}+\vv{b}$ und $\vv{BD}=\vv{BA}+\vv{AD}=-\vv{a}+\vv{b}=\vv{b}-\vv{a}$.
+  \item Es sind $\vv{a},\vv{b}\neq\vv{o}$. Dann gilt
+  \[(\vv{a}+\vv{b})\circ(\vv{b}-\vv{a}) = \vv{a}\circ\vv{b}-\vv{a}\circ\vv{a}+\vv{b}\circ\vv{b}-\vv{b}\circ\vv{a} = |\vv{b}|^2-|\vv{a}|^2.\]
+  Die Diagonalen stehen genau dann senkrecht, wenn dieses Skalarprodukt $0$ ist, also $|\vv{a}|^2=|\vv{b}|^2$ bzw. $|\vv{a}|=|\vv{b}|$ (Beträge sind nicht negativ). Im Parallelogramm sind gegenüberliegende Seiten gleich lang; $|\vv{a}|=|\vv{b}|$ bedeutet daher, dass alle vier Seiten gleich lang sind. Alle Umformungen sind Äquivalenzumformungen, damit gelten beide Richtungen.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{2.25}{Schwerpunkt eines Dreiecks}
+\begin{enumerate}[label=\alph*)]
+  \item Es ist $\vv{M_a}=\frac{1}{2}(\vv{B}+\vv{C})$. Damit
+  \[\vv{AM_a} = \vv{M_a}-\vv{A} = \dfrac{\vv{B}+\vv{C}-2\vv{A}}{2},\qquad\vv{AS} = \vv{S}-\vv{A} = \dfrac{\vv{A}+\vv{B}+\vv{C}-3\vv{A}}{3} = \dfrac{\vv{B}+\vv{C}-2\vv{A}}{3}.\]
+  Also ist $\vv{AS}=\dfrac{2}{3}\vv{AM_a}$. Der Punkt $S$ liegt auf der Strecke $\overline{AM_a}$ und teilt sie im Verhältnis $2:1$ (von $A$ aus gesehen).
+  \item Der Term $\frac{1}{3}(\vv{A}+\vv{B}+\vv{C})$ ist symmetrisch in $A$, $B$ und $C$. Vertauscht man die Rollen der Punkte, so folgt mit derselben Rechnung $\vv{BS}=\frac{2}{3}\vv{BM_b}$ und $\vv{CS}=\frac{2}{3}\vv{CM_c}$. Also liegt $S$ auf allen drei Seitenhalbierenden: Sie schneiden sich in $S$.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{2.26}{Satz des Pythagoras mit Vektoren}
+Für alle Vektoren gilt $|\vv{a}+\vv{b}|^2 = (\vv{a}+\vv{b})\circ(\vv{a}+\vv{b}) = |\vv{a}|^2+2\,\vv{a}\circ\vv{b}+|\vv{b}|^2$.
+\begin{enumerate}[label=\alph*)]
+  \item Stehen $\vv{a}$ und $\vv{b}$ senkrecht aufeinander, ist $\vv{a}\circ\vv{b}=0$, also $|\vv{a}+\vv{b}|^2=|\vv{a}|^2+|\vv{b}|^2$.
+  \item Gilt $|\vv{a}+\vv{b}|^2=|\vv{a}|^2+|\vv{b}|^2$, so folgt aus der Gleichung oben $2\,\vv{a}\circ\vv{b}=0$, also $\vv{a}\circ\vv{b}=0$.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{2.27}{Abstand paralleler Ebenen}
+\begin{enumerate}[label=\alph*)]
+  \item Sei $P\in E_1$, also $\vv{n}\circ\vv{P}=c_1$. Nach der Abstandsformel Punkt\textendash Ebene ist
+  \[d(P;E_2)=\dfrac{|\vv{n}\circ\vv{P}-c_2|}{|\vv{n}|} = \dfrac{|c_1-c_2|}{|\vv{n}|}.\]
+  Das Ergebnis hängt nicht von $P$ ab: Alle Punkte von $E_1$ haben denselben Abstand zu $E_2$. Dieser Wert ist der Abstand der Ebenen.
+  \item $\vv{n}=\begin{pmatrix}1\\2\\2\end{pmatrix}$, $|\vv{n}|=3$, $c_1=3$, $c_2=12$: $d=\dfrac{|3-12|}{3}=3$.
+\end{enumerate}
+\end{loesung}
+
+\begin{loesung}{2.28}{Das Vektorprodukt ist nicht kommutativ}
+\begin{enumerate}[label=\alph*)]
+  \item Für $\vv{a}=\begin{pmatrix}1\\0\\0\end{pmatrix}$ und $\vv{b}=\begin{pmatrix}0\\1\\0\end{pmatrix}$ ist $\vv{a}\times\vv{b}=\begin{pmatrix}0\\0\\1\end{pmatrix}$, aber $\vv{b}\times\vv{a}=\begin{pmatrix}0\\0\\-1\end{pmatrix}\neq\vv{a}\times\vv{b}$.
+  \item Für $\vv{b}\times\vv{a}$ vertauscht man in der Definition die Rollen:
+  \[\vv{b}\times\vv{a}=\begin{pmatrix}b_2a_3-b_3a_2\\ b_3a_1-b_1a_3\\ b_1a_2-b_2a_1\end{pmatrix} = -\begin{pmatrix}a_2b_3-a_3b_2\\ a_3b_1-a_1b_3\\ a_1b_2-a_2b_1\end{pmatrix} = -(\vv{a}\times\vv{b}).\]
+  In jeder Komponente stehen dieselben beiden Produkte in umgekehrter Reihenfolge der Differenz.
 \end{enumerate}
 \end{loesung}
 
