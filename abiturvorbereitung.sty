@@ -205,8 +205,22 @@ colframe=gray!85!black,fonttitle=\bfseries,
 \newtcolorbox{exkursbox}[1]{enhanced jigsaw,breakable,colback=violet!4,colframe=violet!60!black,
   fonttitle=\bfseries,title={\faGraduationCap\ Exkurs Studium: #1},
   title after break={\faGraduationCap\ Exkurs Studium (Fortsetzung)}}
-\newenvironment{beweis}[1]{\begin{beweisbox}{#1}}{\end{beweisbox}}
-\NewEnviron{exkurs}[1]{\ifexkurse\begin{exkursbox}{#1}\BODY\end{exkursbox}\fi}
+% Stichwort- und Beweisverzeichnis: Jeder Beweis und Exkurs erscheint im Sachregister
+% (unter "Beweis" bzw. "Exkurs Studium") und im "Verzeichnis der Beweise" mit Link und Seite.
+% Der Titel darf deshalb keine Formeln oder Sonderzeichen (! @ | ") enthalten.
+\makeatletter
+\newcommand{\l@beweis}{\@dottedtocline{1}{0em}{2.6em}}
+\newcommand{\listofproofs}{%
+  \chapter*{Verzeichnis der Beweise}%
+  \phantomsection\addcontentsline{toc}{chapter}{Verzeichnis der Beweise}%
+  \begingroup\small\@starttoc{lop}\endgroup}
+\makeatother
+\newcommand{\beweisEintrag}[2]{%
+  \index{#1!#2}%
+  \phantomsection\addcontentsline{lop}{beweis}{\protect\numberline{\thesection}#1: #2}}
+% Eintrag innerhalb der Box: rutscht die Box auf die nächste Seite, stimmen Seite und Link trotzdem.
+\newenvironment{beweis}[1]{\begin{beweisbox}{#1}\beweisEintrag{Beweis}{#1}\ignorespaces}{\end{beweisbox}}
+\NewEnviron{exkurs}[1]{\ifexkurse\begin{exkursbox}{#1}\beweisEintrag{Exkurs Studium}{#1}\BODY\end{exkursbox}\fi}
 
 % --- Übungsaufgaben (Übungskapitel) ---
 % Nummerierung Ü <Kapitel>.<Aufgabe>, z. B. Ü 2.4 = Kapitel 2, Aufgabe 4.
@@ -391,6 +405,8 @@ colframe=gray!85!black,fonttitle=\bfseries,
     enhanced,
     colback=yellow!20,
     colframe=yellow!40!black,
+    opacityback=0.6, % Zettel durchscheinend, Text dahinter bleibt lesbar
+    opacityframe=0.8,
     boxrule=0.4pt,
     %sharp corners, 
     left=3mm,right=6mm,top=2mm,bottom=4mm,

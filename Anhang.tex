@@ -67,7 +67,7 @@ f(-x) = -f(x)
         \end{axis}
     \end{tikzpicture}  
 \end{center}
-\section{Übersicht von Ableitungsregeln mit Beispielen} \index{Ableitung!Übersicht} \label{AbleitungAllgemein}
+\section{Übersicht von Ableitungsregeln mit Beispielen} \index{Ableitung!Uebersicht@Übersicht} \label{AbleitungAllgemein}
 \subsection{Allgemeine Ableitungsregeln}\index{Ableitungsregeln!Allgemeine Ableitungsregeln}
 \begin{merke}{Allgemeine Ableitungsregeln}{}
 \begin{multicols}{2}
@@ -96,7 +96,7 @@ f(-x) = -f(x)
 \end{multicols}
 \end{merke}
 \subsection{Ableitungsregeln von Funktionen}\index{Ableitungsregeln!Funktionen}
-\begin{defi}{Ableitungsfunktionen}{}\phantomsection\label{AbleitungEFunktion}
+\begin{defi}{Ableitungsfunktionen}{}\phantomsection\label{AbleitungEFunktion}\index{Summenregel}\index{Faktorregel}\index{Produktregel}\index{Quotientenregel}\index{Kettenregel}
 \begin{multicols}{2}
 \begin{itemize}
     \item Ableitung der Summe von Funktionen:
@@ -129,7 +129,7 @@ f(-x) = -f(x)
 \end{itemize}   
 \end{multicols}
 \end{defi}
-\begin{beweis}{Summen-, Faktor- und Produktregel}
+\begin{beweis}{Summen-, Faktor- und Produktregel}\index{Produktregel!Beweis}
 Seien $u$ und $v$ in $x$ differenzierbar. Mit den Grenzwertsätzen gilt:
 \begin{itemize}
   \item \textbf{Summenregel:} $\dfrac{(u+v)(x+h)-(u+v)(x)}{h} = \dfrac{u(x+h)-u(x)}{h}+\dfrac{v(x+h)-v(x)}{h}\longrightarrow u'(x)+v'(x)$.
@@ -627,7 +627,7 @@ Die Regel von L'Hospital lautet in diesen Fällen: \\
   rotate=-20,
   transform shape,
   inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-6cm]current page.north east) {%
+] at ([xshift=-0.5cm,yshift=-10.4cm]current page.north east) {%
   \begin{achtung}[width=5cm,height=4cm]
 Die Regel von L'Hospital\\ hat nichts mit der\\ Quotientenregel der\\ Ableitung zu tun.
   \end{achtung}
@@ -714,7 +714,7 @@ Ein \textbf{Beweis} begründet eine Aussage für \emph{alle} zulässigen Fälle 
   \item \textbf{Schluss:} Ausdrücklich festhalten, dass die Behauptung gezeigt ist ($\blacksquare$).
 \end{enumerate}
 \end{merke}
-\begin{merke}{Wichtige Begriffe der Logik}{}
+\begin{merke}{Wichtige Begriffe der Logik}{}\index{Logik}\index{Implikation}\index{Äquivalenz}\index{notwendig und hinreichend}
 \begin{itemize}
   \item $A\Rightarrow B$ (\glqq wenn $A$, dann $B$\grqq): $A$ ist \textbf{hinreichend} für $B$, und $B$ ist \textbf{notwendig} für $A$. Die Umkehrung $B\Rightarrow A$ muss nicht gelten.
   \item $A\Longleftrightarrow B$ (\glqq genau dann, wenn\grqq): Beide Richtungen gelten, man muss beide zeigen.
@@ -722,7 +722,7 @@ Ein \textbf{Beweis} begründet eine Aussage für \emph{alle} zulässigen Fälle 
   \item \textbf{Verneinung:} \glqq Für alle $x$ gilt $E(x)$\grqq{} wird verneint zu \glqq Es gibt ein $x$, für das $E(x)$ nicht gilt\grqq. Deshalb widerlegt \emph{ein} Gegenbeispiel eine \glqq für alle\grqq-Aussage.
 \end{itemize}
 \end{merke}
-\begin{bsp}{Vier Beweistechniken}{}
+\begin{bsp}{Vier Beweistechniken}{}\index{Beweis!Beweistechniken}\index{Gegenbeispiel}\index{Kontraposition}\index{Direkter Beweis}\index{Widerspruchsbeweis}
 \begin{description}
   \item[Direkter Beweis.] \emph{Die Summe zweier ungerader Zahlen ist gerade.} Mit $2m+1$ und $2n+1$ ($m,n\in\mathds{Z}$) gilt $(2m+1)+(2n+1) = 2\cdot(m+n+1)$, also eine gerade Zahl.
   \item[Gegenbeispiel.] \emph{Behauptung: Jede stetige Funktion ist differenzierbar.} Falsch: $f(x)=|x|$ ist in $0$ stetig, aber nicht differenzierbar.
@@ -730,7 +730,7 @@ Ein \textbf{Beweis} begründet eine Aussage für \emph{alle} zulässigen Fälle 
   \item[Widerspruchsbeweis.] Man nimmt das Gegenteil der Behauptung an und führt es zu einem Widerspruch.
 \end{description}
 \end{bsp}
-\begin{beweis}{$\sqrt{2}$ ist irrational}
+\begin{beweis}{Irrationalität der Wurzel aus 2}\index{Widerspruchsbeweis}\index{Irrationale Zahlen}
 Annahme: $\sqrt{2} = \dfrac{p}{q}$ mit teilerfremden $p,q\in\mathds{N}$, $q\neq 0$. Quadrieren ergibt $2q^2 = p^2$. Also ist $p^2$ gerade, nach dem Beispiel zur Kontraposition auch $p$; sei $p=2r$. Dann ist $2q^2 = 4r^2$, also $q^2 = 2r^2$. Somit ist $q^2$ gerade und damit auch $q$. Damit haben $p$ und $q$ den gemeinsamen Teiler $2$. Das widerspricht der Teilerfremdheit. Die Annahme ist falsch, $\sqrt{2}$ ist irrational.\BeweisEnde
 \end{beweis}
 \begin{bem}{Typische Fehler beim Beweisen}{}
