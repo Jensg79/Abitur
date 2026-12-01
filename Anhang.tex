@@ -618,21 +618,7 @@ Die Regel von L'Hospital lautet in diesen Fällen: \\
     Es sei \(f(x) = \dfrac{z(x)}{n(x)}\), wobei \(z\) und \(n\) in einer Umgebung von \(x_0\) differenzierbar sind und dort \(n'(x)\neq 0\) gilt. Liefert \(\lim\limits_{x\longrightarrow x_0} f(x)\) einen Ausdruck der Form \(\dfrac{0}{0}\) oder \(\dfrac{\infty}{\infty}\) und existiert der Grenzwert \(\lim\limits _{x\longrightarrow x_0} \dfrac{z'(x)}{n'(x)}\), so gilt \[\lim\limits _{x\longrightarrow x_0} \dfrac{z(x)}{n(x)} = \lim\limits _{x\longrightarrow x_0} \dfrac{z'(x)}{n'(x)}.\] Dabei sind \(z'(x)\) und \(n'(x)\) jeweils die 1. Ableitungen der Funktionen \(z(x)\) und \(n(x)\).
 
 \end{merke}
-\begin{tikzpicture}[remember picture, overlay]
-
-% --- Der Hinweis-Kasten ---
-\node[
-  name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-  anchor=north east,
-  rotate=-20,
-  transform shape,
-  inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-10.4cm]current page.north east) {%
-  \begin{achtung}[width=5cm,height=4cm]
-Die Regel von L'Hospital\\ hat nichts mit der\\ Quotientenregel der\\ Ableitung zu tun.
-  \end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-10.4cm,b=5cm,h=4cm]{Die Regel von L'Hospital\\ hat nichts mit der\\ Quotientenregel der\\ Ableitung zu tun.}
 \section{Extremwertprobleme}\index{Extremwertprobleme} 
    In vielen Anwendungssituationen sind Extremwerte einer Funktion gesucht, wobei erst eine Modellfunktion zur Beschreibung des Problems bestimmt werden muss. Zum Lösen von Extremwertproblemen ist ein einfaches systematisches Vorgehen sehr sinnvoll.  
    \begin{defi}{Extremwertprobleme}{}
@@ -689,21 +675,7 @@ Bei einer Untersuchung auf absolute Extremwerte im Intervall \( [a;b] \) gilt:
 \end{center}
 \end{multicols}
    \end{bsp}
-   \begin{tikzpicture}[remember picture, overlay]
-
-% --- Der Hinweis-Kasten ---
-\node[
-  name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-  anchor=north east,
-  rotate=-20,
-  transform shape,
-  inner sep=0pt
-] at ([xshift=-3.5cm,yshift=-25cm]current page.north east) {%
-  \begin{achtung}[width=5cm,height=3cm]
-Immer an die Randextrema denken!
-  \end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-3.5cm,y=-25cm,b=5cm,h=3cm]{Immer an die Randextrema denken!}
 \section{Beweisen lernen}\index{Beweis}
 Ein \textbf{Beweis} begründet eine Aussage für \emph{alle} zulässigen Fälle durch logisches Schließen aus Voraussetzungen und schon bekannten Sätzen. Ein Beispiel oder eine Rechnung mit konkreten Zahlen prüft nur einen Fall und beweist daher nicht. Die Beweise in diesem Skript sind blau gerahmt (\faCheckDouble); Vertiefungen für das Studium sind violett (\faGraduationCap) und gehören nicht zum Prüfungsstoff.
 \begin{merke}{Aufbau eines Beweises}{}

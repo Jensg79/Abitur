@@ -34,20 +34,7 @@ $$m=\dfrac{\Delta y}{\Delta x} = \dfrac{y_2 -y_1}{x_2 -x_1} = \dfrac{1,48 -(-1,5
 \end{tikzpicture}
 \end{center}
 \end{bsp}
-\begin{tikzpicture}[remember picture, overlay]
-% --- Der Hinweis-Kasten ---
-\node[
-  name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-  anchor=north east,
-  rotate=-20,
-  transform shape,
-  inner sep=0pt
-] at ([xshift=-0.5cm,yshift=6cm]current page.south east) {%
-  \begin{achtung}[width=5cm,height=3cm]
-Die mittlere\\ Änderungsrate am Beispiel.
-  \end{achtung}
-};
-\end{tikzpicture}
+\Zettel[von=unten,x=-0.5cm,y=6cm,b=5cm,h=3cm]{Die mittlere\\ Änderungsrate am Beispiel.}
 \end{subsection}
 \subsection{Definition der Ableitung}
 Die mittlere Änderungsrate beschreibt die durchschnittliche Steigung des Graphen einer Funktion zwischen zwei bestimmten Punkten. Die Ableitung realisiert den Übergang von der Sekante zur Tangente.
@@ -116,21 +103,7 @@ Gegeben ist der Graph $G_f$ einer Funktion $f$ und die beiden beliebigen Punkte 
 \end{center}
  Das bedeutet, dass sich die beiden Punkte der Sekante beliebig genau annähern, ihr Abstand geht damit gegen Null ($h\rightarrow 0$). Somit wird aus der Sekante eine Tangente.
 \end{bsp}
-\begin{tikzpicture}[remember picture, overlay]
-
-% --- Der Hinweis-Kasten ---
-\node[
-name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-anchor=north east,
-rotate=-20,
-transform shape,
-inner sep=0pt
-] at ([xshift=-0.5cm,yshift=14cm]current page.south east) {%
-\begin{achtung}[width=5cm,height=3cm]
-Die graphische Darstellung der h-Methode an einem Beispiel!
-\end{achtung}
-};
-\end{tikzpicture}
+\Zettel[von=unten,x=-0.5cm,y=14cm,b=5cm,h=3cm]{Die graphische Darstellung der h-Methode an einem Beispiel!}
 \index{Aenderungsrate@Änderungsrate!lokale}
 \begin{bem*}{Tangentensteigung}{}
    Die Ableitung $f'(x_0)$ entspricht der Steigung der Tangente am Graphen von $f$ an der Stelle $x_0$. Dabei ist die Ableitung ein Maß dafür, wie stark sich die Funktionswerte in einer Umgebung um die Stelle $x_0$ ändern. \\
@@ -416,21 +389,7 @@ Die Potenzfunktion $f$ mit $f(x) = x^r$ und reellem Exponenten $r$ ist (für $x>
     \item $h(x) = x^{\pi} \ \longrightarrow h'(x) = \pi \cdot x^{\pi -1}$
 \end{itemize}
 \end{bsp} 
-\begin{tikzpicture}[remember picture, overlay]
-
-% --- Der Hinweis-Kasten ---
-\node[
-name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-anchor=north east,
-rotate=-20,
-transform shape,
-inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-4cm]current page.north east) {%
-\begin{achtung}[width=5cm,height=2.5cm]
-Ableitungsregeln müssen sitzen! Siehe für alle Regeln \ref{AbleitungAllgemein}!
-\end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-4cm,b=5cm,h=2.5cm]{Ableitungsregeln müssen sitzen! Siehe für alle Regeln \ref{AbleitungAllgemein}!}
 \begin{defi}{Die Normale}{}\index{Normale}
     Die Gerade, die im Berührpunkt auf der Tangente senkrecht steht, heißt Normale. Hierbei hängen für $m_{\text{Tangente}}\neq 0$ die Steigung der Normalen und die Steigung der Tangente wie folgt zusammen: $$m_{\text{Normale}} = -\dfrac{1}{m_{\text{Tangente}}}$$ Für $m_{\text{Tangente}}=0$ verläuft die Normale senkrecht zur x-Achse.
 \end{defi}
@@ -560,39 +519,11 @@ Start z.\,B. \(x_0=1\) in \(X\) speichern und dann iterieren.\\[4pt]
 \item Wenn die Werte springen oder zyklisch werden: anderen Startwert wählen.
 \end{itemize}
 \end{b8d}
-\begin{tikzpicture}[remember picture, overlay]
-
-% --- Der Hinweis-Kasten ---
-\node[
-name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-anchor=north east,
-rotate=-20,
-transform shape,
-inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-6cm]current page.north east) {%
-\begin{achtung}[width=5cm,height=2.5cm]
-Alternativ kann man den Taschenrechner auch mit \taste{ANS} programmieren.
-\end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-6cm,b=5cm,h=2.5cm]{Alternativ kann man den Taschenrechner auch mit \taste{ANS} programmieren.}
 \end{section}
 \section{Kurvendiskussion}
  \subsection{Monotonie und Extrema}   
- \begin{tikzpicture}[remember picture, overlay]
-
-% --- Der Hinweis-Kasten ---
-\node[
-name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-anchor=north east,
-rotate=-20,
-transform shape,
-inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-3cm]current page.north east) {%
-\begin{achtung}[width=5cm,height=2.5cm]
-Kurvendiskussion ist\\ zentral für viele\\ Abituraufgaben!
-\end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-3cm,b=5cm,h=2.5cm]{Kurvendiskussion ist\\ zentral für viele\\ Abituraufgaben!}
  \begin{defi}{Monotonie}{}\index{Kurvendiskussion!Monotonie}\index{Monotonie}
  Es sei $f$ eine Funktion auf einem Intervall $I$ definiert. Gilt für alle $x_1, x_2 \in I$ mit $x_1<x_2$:
  \begin{equation*}
@@ -784,35 +715,9 @@ Berechnung der Lage der Extrempunkte:\\
         \end{axis}
     \end{tikzpicture}
 \end{b8d}
-\begin{tikzpicture}[remember picture, overlay]
-
-% --- Der Hinweis-Kasten ---
-\node[
-name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-anchor=north east,
-rotate=-20,
-transform shape,
-inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-5cm]current page.north east) {%
-\begin{achtung}[width=4cm,height=5cm]
-Graphisches Differenzieren! Aufgabenstellung: Ordnen Sie dem Graphen der\\ Funktion den Graphen der Ableitung zu.
-\end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-5cm,b=4cm,h=5cm]{Graphisches Differenzieren! Aufgabenstellung: Ordnen Sie dem Graphen der\\ Funktion den Graphen der Ableitung zu.}
 \AddToHookNext{shipout/foreground}{%
-  \begin{tikzpicture}[remember picture, overlay]
-    \node[
-      name=warnbox,
-      anchor=north east,
-      rotate=-20,
-      transform shape,
-      inner sep=0pt
-    ] at ([xshift=-0.25cm,yshift=5cm]current page.south east) {%
-      \begin{achtung}[width=3.5cm,height=4cm]
-     Ausführliche \\ Monotonietabelle. Meistens reicht eine Vorzeichenuntersuchung der 1. Ableitung.
-      \end{achtung}
-    };
-  \end{tikzpicture}%
+\Zettel[von=unten,x=-0.25cm,y=5cm,b=3.5cm,h=4cm]{Ausführliche \\ Monotonietabelle. Meistens reicht eine Vorzeichenuntersuchung der 1. Ableitung.}%
 }
 \begin{bsp}{Bestimmung der Monotonie und der Extrema II}{}
 Betrachtet wird die Funktion $f(x)= x^3-6x^2 +9x-2$ mit $\mathds{D}_f =\mathds{R}$ und der ersten Ableitung $f'(x)= 3x^2 -12x +9$
@@ -1003,19 +908,7 @@ Die ausführliche Kurvendiskussion besteht aus einer Reihe von analytischen Unte
 \end{enumerate}
 \end{merke}
 
-  \begin{tikzpicture}[remember picture, overlay]
-    \node[
-      name=warnbox,
-      anchor=north east,
-      rotate=-10,
-      transform shape,
-      inner sep=0pt
-    ] at ([xshift=-1.5cm,yshift=-5cm]current page.north east) {%
-      \begin{achtung}[width=5cm,height=4cm]
-    Bei Leistungserhebungen müssen die einzelnen Schritte\\ nicht auswendig gelernt werden. Es wird immer angegeben, was gemacht werden soll.
-      \end{achtung}
-    };
-  \end{tikzpicture}%
+\Zettel[x=-1.5cm,y=-5cm,winkel=-10,b=5cm,h=4cm]{Bei Leistungserhebungen müssen die einzelnen Schritte\\ nicht auswendig gelernt werden. Es wird immer angegeben, was gemacht werden soll.}%
 
 \begin{bsp}{Ausführliche Kurvendiskussion}{}
 Betrachtet wird die Funktion $f(x)= \dfrac{1}{16} x^4 +\dfrac{1}{4} x^3$ mit $\mathds{D}_f =\mathds{D}_{max}$ dem maximalen Definitionsbereich. Es soll für die Funktion eine vollständige Kurvendiskussion durchgeführt werden.
@@ -1200,21 +1093,7 @@ Für alle Konstanten $c$ gilt $c\in \mathds{R}$.
     \item $f(x) = x^2 +a^2 \hspace{0.2cm} \longrightarrow \hspace{0.2cm} F(x)= \dfrac{1}{3} \cdot x^3 + a^2 \cdot x + c$
 \end{itemize}
 \end{bsp}
-\begin{tikzpicture}[remember picture, overlay]
-
-% --- Der Hinweis-Kasten ---
-\node[
-name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-anchor=north east,
-rotate=-20,
-transform shape,
-inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-15cm]current page.north east) {%
-\begin{achtung}[width=5cm,height=3cm]
-Integrationsregeln müssen sitzen! Siehe für alle Regeln \ref{InteRegel}!
-\end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-15cm,b=5cm,h=3cm]{Integrationsregeln müssen sitzen! Siehe für alle Regeln \ref{InteRegel}!}
 \section{Funktionenscharen}\index{Funktionen!Funktionenscharen}
 Unter Funktionenscharen versteht man Funktionen, die neben der \glqq normalen\grqq{} Variablen $x$ noch einen oder mehrere Parameter besitzen. Diese Parameter werden in der Kurvendiskussion als Zahlen interpretiert. 
 \begin{defi}{Definition von Funktionenscharen}{}
@@ -1269,19 +1148,7 @@ An dieser Stelle muss eine \textcolor{red}{Fallunterscheidung} erfolgen. Hierbei
 
     \item Eine Lösung genau dann, wenn der Radikand null ist. Das bedeutet:
    \AddToHookNext{shipout/foreground}{%
-  \begin{tikzpicture}[remember picture, overlay]
-    \node[
-      name=warnbox,
-      anchor=north east,
-      rotate=-20,
-      transform shape,
-      inner sep=0pt
-    ] at ([xshift=-0.25cm,yshift=8cm]current page.south east) {%
-      \begin{achtung}[width=3.5cm,height=4cm]
-     In vielen Fällen muss eine Fallunterscheidung\\ getroffen werden.
-      \end{achtung}
-    };
-  \end{tikzpicture}%
+\Zettel[von=unten,x=-0.25cm,y=8cm,b=3.5cm,h=4cm]{In vielen Fällen muss eine Fallunterscheidung\\ getroffen werden.}%
 }
     \begin{equation*}
     \begin{split}
@@ -1477,19 +1344,7 @@ Gegeben ist die Funktion $f$ mit $f(x) = \dfrac{x^3}{x^2-1} = x+ \dfrac{x}{x^2-1
 \end{equation*}
 \end{enumerate}
 \end{bsp}
-  \begin{tikzpicture}[remember picture, overlay]
-    \node[
-      name=warnbox,
-      anchor=north east,
-      rotate=-20,
-      transform shape,
-      inner sep=0pt
-    ] at ([xshift=-1cm,yshift=12cm]current page.south east) {%
-      \begin{achtung}[width=3.5cm,height=4cm]
-     Die Polynomdivision ist\\ allerdings nicht mehr Teil des Lehrplans.
-      \end{achtung}
-    };
-  \end{tikzpicture}%
+\Zettel[von=unten,x=-1cm,y=12cm,b=3.5cm,h=4cm]{Die Polynomdivision ist\\ allerdings nicht mehr Teil des Lehrplans.}%
 
  \subsubsection{Grenzwertbetrachtungen bei gebrochen-rationalen Funktionen} \index{Funktionen!Gebrochen-rationale!Grenzwertbetrachtungen} 
  \begin{merke}{Untersuchung der Definitionslücke}{}
@@ -3255,20 +3110,7 @@ Bei der Berechnung des bestimmten Integrals bzw. der Flächenbilanz muss auf die
  $$\lim\limits_{a\longrightarrow 0^+} \integral[limits-mode=limits,limits={a, 2}]{\dfrac{1}{x}} = \infty.$$
 
 \end{bsp}
-\begin{tikzpicture}[remember picture, overlay]
-% --- Der Hinweis-Kasten ---
-\node[
-  name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-  anchor=north east,
-  rotate=-20,
-  transform shape,
-  inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-4cm]current page.north east) {%
-  \begin{achtung}[width=5cm,height=2cm]
-Definitionslücke!
-  \end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-4cm,b=5cm,h=2cm]{Definitionslücke!}
 \subsection{Fläche zwischen Kurven}
 \begin{merke}{Fläche zwischen Kurven}{}\index{Integral!Fläche zwischen Kurven}
     Der Inhalt A einer \textbf{\textcolor{blue}{Fläche, die im Intervall $I=[a;b]$ von den Graphen zweier Funktionen $f$ und $g$ begrenzt wird}}, wobei $f(x)\geq g(x)$ bzw. $g(x)\geq f(x)$ gelten muss, berechnet sich mit: $$A= \left\lvert\integral[limits-mode=limits,limits={a, b}]{(f(x) - g(x))} \right\rvert$$
@@ -3332,20 +3174,7 @@ Bei der Berechnung des \textbf{\textcolor{blue}{Inhalts der Fläche zwischen den
 \end{center}
 $$A_g = \left\lvert\integral[limits-mode=limits,limits={-2, 0}]{(f(x) - g(x))}   \right\rvert + \left\lvert\integral[limits-mode=limits,limits={0, 2}]{(f(x) - g(x))}   \right\rvert$$
  \end{b8d}
-\begin{tikzpicture}[remember picture, overlay]
-% --- Der Hinweis-Kasten ---
-\node[
-  name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-  anchor=north east,
-  rotate=-20,
-  transform shape,
-  inner sep=0pt
-] at ([xshift=-0.5cm,yshift=12cm]current page.south east) {%
-  \begin{achtung}[width=5cm,height=4cm]
-Bei der Berechnung der Fläche ist es egal, welche Funktion man von welcher abzieht. Durch den Betrag bekommt man immer die richtige Fläche.
-  \end{achtung}
-};
-\end{tikzpicture}
+\Zettel[von=unten,x=-0.5cm,y=12cm,b=5cm,h=4cm]{Bei der Berechnung der Fläche ist es egal, welche Funktion man von welcher abzieht. Durch den Betrag bekommt man immer die richtige Fläche.}
 
  \section{Das uneigentliche Integral}
 In den vorangegangenen Abschnitten wurden nur Integrale in abgeschlossenen Intervallen betrachtet. Es wurden Flächenbilanzen bzw. Flächen unter Kurven in begrenzten Bereichen bestimmt. Im Folgenden wird mithilfe der Integration untersucht, ob auch \glqq ins Unendliche reichende\grqq{} Flächen einen endlichen Flächeninhalt haben können. Hierfür wird die obere Grenze durch eine Variable ersetzt und anschließend der Grenzwert gebildet:

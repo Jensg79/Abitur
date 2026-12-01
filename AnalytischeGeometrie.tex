@@ -341,20 +341,7 @@ vector guide/.style={dashed,red}]
 \end{tikzpicture}
 \end{bsp*}
 Durch die Verwendung von Koordinaten in der Vektorgeometrie ist es möglich, spezielle Punkte relativ einfach zu berechnen. So kann man jetzt zum Beispiel den Mittelpunkt einer Strecke bestimmen oder eine Strecke verdoppeln.
-\begin{tikzpicture}[remember picture, overlay]
-% --- Der Hinweis-Kasten ---
-\node[
-  name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-  anchor=north east,
-  rotate=-20,
-  transform shape,
-  inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-15cm]current page.north east) {%
-  \begin{achtung}[width=5.5cm,height=4cm]
-Spitze minus Hacke!\\ Es besteht ein Unterschied zwischen einem Ortsvektor und einem Verbindungsvektor!
-  \end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-15cm,b=5.5cm,h=4cm]{Spitze minus Hacke!\\ Es besteht ein Unterschied zwischen einem Ortsvektor und einem Verbindungsvektor!}
 \begin{b8d*}{Eigenschaften einer Strecke}{}
 Für den Ortsvektor $\vv{M}$ des Mittelpunktes der Strecke $\overline{AB}$ gilt: $$\vv{M} = \dfrac{1}{2}\left(\vv{A} + \vv{B}\right).$$
 Durch fortgesetztes Halbieren lässt sich die Strecke $\overline{AB}$ so einfach in $2, 4, 8, \ldots$ (allgemein $2^k$) gleich lange Teile einteilen. 
@@ -434,21 +421,8 @@ In der analytischen Geometrie ist es oft wichtig zu wissen, ob zwei Vektoren sen
 \begin{merke}{Das Skalarprodukt}{}\index{Vektoren!Skalarprodukt}
 Die Zahl $$\vv{a} \circ \vv{b} = \begin{pmatrix} a_1 \\a_2 \\a_3\end{pmatrix} \circ \begin{pmatrix} b_1 \\b_2 \\b_3\end{pmatrix} = a_1\cdot b_1 + a_2\cdot b_2 + a_3\cdot b_3$$ heißt Skalarprodukt der Vektoren $\vv{a}$ und $\vv{b}$. 
 \end{merke}
-\begin{tikzpicture}[remember picture, overlay]
-% --- Der Hinweis-Kasten ---
-\node[
-  name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-  anchor=north east,
-  rotate=-20,
-  transform shape,
-  inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-17cm]current page.north east) {%
-  \begin{achtung}[width=4.5cm,height=3.5cm]
-skalare Multiplikation: Vektor\\
-Skalarprodukt: reelle Zahl
-  \end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-17cm,b=4.5cm,h=3.5cm]{skalare Multiplikation: Vektor\\
+Skalarprodukt: reelle Zahl}
 Damit zwei Vektoren orthogonal bzw. senkrecht zueinander sind, muss für zwei Vektoren $\vv{a}$ und $\vv{b}$ folgende Gleichung gelten: $|\vv{a}|^2 + |\vv{b}|^2 = |\vv{b} -\vv{a}|^2$. Durch eine einfache Umformung der Gleichung folgt\\ $ a_1\cdot b_1 + a_2\cdot b_2 + a_3\cdot b_3 = 0$ und damit ergibt sich folgendes Kriterium.
 \begin{b8d}{Orthogonalität von zwei Vektoren}{} \index{Vektoren!Orthogonalität}
 Zwei vom Nullvektor verschiedene Vektoren $\vv{a}$ und $\vv{b}$ sind genau dann orthogonal zueinander, wenn ihr Skalarprodukt den Wert Null hat.
@@ -866,20 +840,7 @@ Eine Gerade lässt sich entweder durch zwei Punkte oder einen Punkt und eine Ric
 \begin{defi}{Geraden in Parameterform}{}\index{Geraden!Geradengleichung}
  Jede Gerade \(g\) lässt sich durch eine Gleichung der Form: \[g: \vv{X} = \vv{OA} + \lambda \cdot \vv{u} \quad (\lambda \in \mathds{R})\] beschreiben. Hierbei ist \(\vv{OA} = \vv{A}\) der Ortsvektor eines beliebigen Punktes auf der Geraden \(g\) und \(\vv{u} \neq \vv{o}\) ein Richtungsvektor.  
 \end{defi}
-\begin{tikzpicture}[remember picture, overlay]
-% --- Der Hinweis-Kasten ---
-\node[
-  name=warnbox,            % <- Name, damit wir die Ecken referenzieren können
-  anchor=north east,
-  rotate=-20,
-  transform shape,
-  inner sep=0pt
-] at ([xshift=-0.5cm,yshift=-6.5cm]current page.north east) {%
-  \begin{achtung}[width=4.5cm,height=2.5cm]
-Der Vektor $\vv{X}$ steht für einen bel. Punkt auf der Geraden.
-  \end{achtung}
-};
-\end{tikzpicture}
+\Zettel[x=-0.5cm,y=-6.5cm,b=4.5cm,h=2.5cm]{Der Vektor $\vv{X}$ steht für einen bel. Punkt auf der Geraden.}
 \begin{b8d}{Erläuterungen zur Geradengleichung}{}
 Bei der Geradengleichung \[g: \vv{X} = \vv{OA} + \lambda \cdot \vv{u} \quad (\lambda \in \mathds{R})\] beschreibt \(\vv{X}\) die Menge aller Ortsvektoren auf der Geraden \(g\). Ein Punkt \(X\) mit dem Ortsvektor \(\vv{X}\) liegt damit genau dann auf der Geraden \(g\), wenn es ein \(\lambda_1\) gibt, mit \(\vv{X} = \vv{A} + \lambda_1 \cdot \vv{u}\). Diese Art von Geradengleichung nennt man Parameterform der Geraden \(g\) mit dem \textcolor{red}{\textbf{Aufpunkt}} \(A\) und dem \textcolor{red}{\textbf{Richtungsvektor}} \(\vv{u}\).
 \end{b8d}
