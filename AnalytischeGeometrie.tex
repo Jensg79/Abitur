@@ -270,6 +270,12 @@ Folgende Aufgaben sind typisch für Vektorketten
     \end{multicols}
 \end{enumerate}
 \end{bsp}
+\begin{beweis}{Die Diagonalen eines Parallelogramms halbieren sich}
+\textbf{Behauptung:} In einem Parallelogramm $ABCD$ haben die Diagonalen $\overline{AC}$ und $\overline{BD}$ denselben Mittelpunkt.\\
+\textbf{Beweis:} Im Parallelogramm gilt $\vv{AB}=\vv{DC}$, also $\vv{B}-\vv{A}=\vv{C}-\vv{D}$ und damit $\vv{A}+\vv{C}=\vv{B}+\vv{D}$. Die Mittelpunkte der Diagonalen haben die Ortsvektoren
+\[\vv{M_{AC}}=\dfrac{1}{2}(\vv{A}+\vv{C})\quad\text{und}\quad\vv{M_{BD}}=\dfrac{1}{2}(\vv{B}+\vv{D}).\]
+Nach der Gleichung oben sind beide gleich.\BeweisEnde
+\end{beweis}
 \section{Der Vektorraum}
 \begin{defi}{Der Vektorraum}{}\index{Vektoren!Vektorraum}
     Die Menge aller Vektoren, in der die Gesetze der Addition von Vektoren und deren Multiplikation mit Skalaren gelten, nennt man Vektorraum. Die Basis des Vektorraums setzt sich aus der minimalen Anzahl von Vektoren zusammen, die man braucht, um alle anderen Vektoren darstellen zu können. Die Anzahl dieser Vektoren bildet die Dimension des Vektorraums.
@@ -522,6 +528,29 @@ $$\varphi = \arccos{(\dfrac{\vv{a} \circ \vv{b}}{|\vv{a}| \cdot |\vv{b}|})} = \c
 \end{tikzpicture}
 \end{center}
 \end{satz}
+\begin{beweis}{Winkelformel des Skalarprodukts}
+\textbf{Behauptung:} Für $\vv{a},\vv{b}\neq\vv{o}$ mit eingeschlossenem Winkel $\varphi$ gilt $\vv{a}\circ\vv{b} = |\vv{a}|\cdot|\vv{b}|\cdot\cos{\varphi}$.\\
+\textbf{Idee:} Man berechnet die Länge von $\vv{b}-\vv{a}$ auf zwei Wegen: mit dem Kosinussatz im Dreieck und mit den Koordinaten.\\
+\textbf{Beweis:} Die Vektoren $\vv{a}$, $\vv{b}$ und $\vv{b}-\vv{a}$ bilden ein Dreieck mit den Seitenlängen $|\vv{a}|$, $|\vv{b}|$ und $|\vv{b}-\vv{a}|$; der Winkel zwischen den Seiten $\vv{a}$ und $\vv{b}$ ist $\varphi$. Der Kosinussatz liefert
+\[|\vv{b}-\vv{a}|^2 = |\vv{a}|^2+|\vv{b}|^2-2\,|\vv{a}|\,|\vv{b}|\cos{\varphi}.\]
+Mit den Koordinaten gilt andererseits
+\[|\vv{b}-\vv{a}|^2 = \sum_{i=1}^{3}(b_i-a_i)^2 = \sum_{i=1}^{3}b_i^2+\sum_{i=1}^{3}a_i^2-2\sum_{i=1}^{3}a_ib_i = |\vv{a}|^2+|\vv{b}|^2-2\,\vv{a}\circ\vv{b}.\]
+Gleichsetzen und Kürzen ergibt $\vv{a}\circ\vv{b} = |\vv{a}|\cdot|\vv{b}|\cdot\cos{\varphi}$.\BeweisEnde\\
+\textbf{Sonderfälle:} Für $\varphi=0^\circ$ und $\varphi=180^\circ$ ist das Dreieck entartet. Dann ist $\vv{b}=\lambda\vv{a}$ mit $\lambda>0$ bzw. $\lambda<0$, und $\vv{a}\circ\vv{b}=\lambda|\vv{a}|^2 = \pm|\vv{a}||\vv{b}|$ bestätigt die Formel direkt.
+\end{beweis}
+\begin{beweis}{Satz des Thales mit Vektoren}
+\textbf{Behauptung:} Liegt $C$ auf dem Kreis mit dem Durchmesser $\overline{AB}$, so ist der Winkel bei $C$ ein rechter.\\
+\textbf{Beweis:} Man legt den Mittelpunkt $M$ in den Ursprung. Dann ist $\vv{A}=\vv{u}$, $\vv{B}=-\vv{u}$ und $\vv{C}=\vv{v}$ mit $|\vv{u}|=|\vv{v}|=r$ (Radius). Es gilt $\vv{CA}=\vv{u}-\vv{v}$ und $\vv{CB}=-\vv{u}-\vv{v}$, also
+\[\vv{CA}\circ\vv{CB} = (\vv{u}-\vv{v})\circ(-\vv{u}-\vv{v}) = -|\vv{u}|^2-\vv{u}\circ\vv{v}+\vv{v}\circ\vv{u}+|\vv{v}|^2 = -r^2+r^2 = 0.\]
+Das Skalarprodukt ist null, also stehen $\vv{CA}$ und $\vv{CB}$ senkrecht aufeinander.\BeweisEnde
+\end{beweis}
+\begin{exkurs}{Cauchy-Schwarz-Ungleichung und Dreiecksungleichung}
+\textbf{Behauptung:} Für alle Vektoren $\vv{a},\vv{b}$ gilt $|\vv{a}\circ\vv{b}|\leq|\vv{a}|\cdot|\vv{b}|$ (Cauchy-Schwarz) und $|\vv{a}+\vv{b}|\leq|\vv{a}|+|\vv{b}|$ (Dreiecksungleichung).\\
+\textbf{Beweis:} Ist einer der Vektoren der Nullvektor, sind beide Seiten $0$. Sonst folgt aus $\vv{a}\circ\vv{b}=|\vv{a}||\vv{b}|\cos{\varphi}$ und $|\cos{\varphi}|\leq 1$ sofort die erste Ungleichung. Für die zweite gilt
+\[|\vv{a}+\vv{b}|^2 = |\vv{a}|^2+2\,\vv{a}\circ\vv{b}+|\vv{b}|^2\leq|\vv{a}|^2+2\,|\vv{a}||\vv{b}|+|\vv{b}|^2 = \big(|\vv{a}|+|\vv{b}|\big)^2.\]
+Da beide Seiten nicht negativ sind, darf man die Wurzel ziehen.\BeweisEnde\\
+\textbf{Warum Exkurs?} In Vektorräumen ohne Winkelbegriff (Lineare Algebra im Studium) kehrt man die Reihenfolge um: Man beweist Cauchy-Schwarz zuerst und \emph{definiert} damit den Winkel.
+\end{exkurs}
 \begin{bsp}{Berechnung des Winkels zwischen zwei Vektoren}{}
 Gegeben sind die Punkte $A(7|-3|4), B(2|2|4)$ und $C(2|-3|-1)$ die ein Dreieck festlegen. Berechnen Sie die Größe des Winkels $\alpha$.
 \begin{center}
@@ -595,6 +624,16 @@ Das Vektorprodukt $\vv{a} \times \vv{b}$ aus den beiden Vektoren $\vv{a}$ und $\
 \begin{defi*}{Berechnung des Vektorprodukts}{}
 Aus zwei Vektoren $\vv{a}$ und $\vv{b}$ ergibt sich der Vektor durch das Vektorprodukt wie folgt: $$\vv{a} \times \vv{b} = \begin{pmatrix} a_1 \\a_2\\a_3\end{pmatrix} \times \begin{pmatrix} b_1 \\b_2\\b_3\end{pmatrix} = \begin{pmatrix} a_2\cdot b_3 - a_3\cdot b_2 \\a_3\cdot b_1 - a_1\cdot b_3\\a_1\cdot b_2 - a_2\cdot b_1\end{pmatrix}$$
 \end{defi*}
+\begin{beweis}{Das Vektorprodukt steht senkrecht auf beiden Faktoren}
+\textbf{Behauptung:} Für $\vv{c}=\vv{a}\times\vv{b}$ gilt $\vv{c}\circ\vv{a}=0$ und $\vv{c}\circ\vv{b}=0$.\\
+\textbf{Beweis:} Mit $\vv{c} = \begin{pmatrix} a_2b_3-a_3b_2\\ a_3b_1-a_1b_3\\ a_1b_2-a_2b_1\end{pmatrix}$ folgt durch Ausmultiplizieren
+\begin{align*}
+\vv{c}\circ\vv{a} &= a_1a_2b_3-a_1a_3b_2+a_2a_3b_1-a_1a_2b_3+a_1a_3b_2-a_2a_3b_1 = 0,\\
+\vv{c}\circ\vv{b} &= a_2b_1b_3-a_3b_1b_2+a_3b_1b_2-a_1b_2b_3+a_1b_2b_3-a_2b_1b_3 = 0.
+\end{align*}
+Jeweils heben sich die sechs Summanden paarweise auf. Nach dem Orthogonalitätskriterium stehen $\vv{a}$ und $\vv{b}$ senkrecht auf $\vv{c}$.\BeweisEnde
+\end{beweis}
+
 \begin{b8d*}{Berechnung des Vektorprodukts}{}
     Bei der Berechnung des Vektorprodukts ist es möglich, die obige Variante oder eine vereinfachte Variante zu benutzen. Bei dieser verkürzten Variante werden unter jeden Vektor jeweils die $x_1$- und $x_2$-Koordinaten des Vektors nochmals notiert und die erste Zeile der Vektoren durchgestrichen. Anschließend werden dann die Koordinaten über Kreuz multipliziert und dann entsprechend subtrahiert.
 \[
@@ -1614,7 +1653,15 @@ Der Schnittwinkel \(\varphi\) zwischen zwei Ebenen mit den Normalenvektoren \(\v
 \end{defi}
 \begin{merke}{Abstand Punkt Ebene}{}\index{Ebene!Abstand Punkt Ebene}
     Die Berechnung des Abstandes eines Punktes \(P\) von einer Ebene \(E\) erfolgt durch das Einsetzen des Punktes in die Hesse'sche Normalenform. Damit ergibt sich \[\highlightmath[red!65]{d(P;E)= \left|\dfrac{1}{|\vv{n}|}\left(n_1p_1+n_2p_2+n_3p_3-c\right)\right|}\]
-\end{merke} 
+\end{merke}
+\begin{beweis}{Abstandsformel Punkt\textendash Ebene}
+\textbf{Behauptung:} Für $E: \vv{n}\circ\vv{X}-c=0$ mit $\vv{n}\neq\vv{o}$ gilt $d(P;E)=\dfrac{|\vv{n}\circ\vv{P}-c|}{|\vv{n}|}$.\\
+\textbf{Idee:} Der Abstand ist die Länge des Lots von $P$ auf $E$. Das Lot verläuft in Richtung des Normalenvektors.\\
+\textbf{Beweis:} Der Lotfußpunkt $F$ hat den Ortsvektor $\vv{F}=\vv{P}-t\cdot\vv{n}$ mit einem $t\in\mathds{R}$. Da $F$ in $E$ liegt, gilt
+\[\vv{n}\circ(\vv{P}-t\vv{n})-c=0\quad\Longleftrightarrow\quad\vv{n}\circ\vv{P}-t\,|\vv{n}|^2-c=0\quad\Longleftrightarrow\quad t=\dfrac{\vv{n}\circ\vv{P}-c}{|\vv{n}|^2}.\]
+Der Abstand ist $d(P;E)=|\vv{PF}|=|t\cdot\vv{n}|=|t|\cdot|\vv{n}| = \dfrac{|\vv{n}\circ\vv{P}-c|}{|\vv{n}|^2}\cdot|\vv{n}| = \dfrac{|\vv{n}\circ\vv{P}-c|}{|\vv{n}|}.$\BeweisEnde
+\end{beweis}
+ 
 \begin{bsp}{Abstand Punkt Ebene}{}
    Gegeben ist die Ebene \(E\) durch \(E:x_1+2x_2+2x_3-6=0\) und der Punkt \(P\) mit \(\vv{P}= \begin{pmatrix}
        3\\4\\5

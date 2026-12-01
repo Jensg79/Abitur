@@ -129,6 +129,20 @@ f(-x) = -f(x)
 \end{itemize}   
 \end{multicols}
 \end{defi}
+\begin{beweis}{Summen-, Faktor- und Produktregel}
+Seien $u$ und $v$ in $x$ differenzierbar. Mit den Grenzwertsätzen gilt:
+\begin{itemize}
+  \item \textbf{Summenregel:} $\dfrac{(u+v)(x+h)-(u+v)(x)}{h} = \dfrac{u(x+h)-u(x)}{h}+\dfrac{v(x+h)-v(x)}{h}\longrightarrow u'(x)+v'(x)$.
+  \item \textbf{Faktorregel:} $\dfrac{a\cdot u(x+h)-a\cdot u(x)}{h} = a\cdot\dfrac{u(x+h)-u(x)}{h}\longrightarrow a\cdot u'(x)$.
+  \item \textbf{Produktregel:} Man addiert und subtrahiert den Term $u(x)\cdot v(x+h)$ (das ändert den Wert nicht):
+  \begin{align*}
+    \dfrac{u(x+h)v(x+h)-u(x)v(x)}{h} &= \dfrac{u(x+h)v(x+h)-u(x)v(x+h)+u(x)v(x+h)-u(x)v(x)}{h}\\
+    &= \dfrac{u(x+h)-u(x)}{h}\cdot v(x+h)+u(x)\cdot\dfrac{v(x+h)-v(x)}{h}.
+  \end{align*}
+  Für $h\longrightarrow 0$ strebt der erste Faktor gegen $u'(x)$, $v(x+h)$ gegen $v(x)$ (denn $v$ ist als differenzierbare Funktion stetig, siehe Kapitel Analysis) und der letzte Quotient gegen $v'(x)$. Also ist $(u\cdot v)' = u'\cdot v+u\cdot v'$.\BeweisEnde
+\end{itemize}
+\end{beweis}
+
 \subsection{Ableitung von Grundfunktionen}\index{Ableitungsregeln!Grundfunktionen}
 \begin{merke}{Ableitungen von Grundfunktionen}{}
 \begin{itemize}
@@ -684,12 +698,48 @@ Bei einer Untersuchung auf absolute Extremwerte im Intervall \( [a;b] \) gilt:
   rotate=-20,
   transform shape,
   inner sep=0pt
-] at ([xshift=-3.5cm,yshift=-25cm]current page.northeast) {%
+] at ([xshift=-3.5cm,yshift=-25cm]current page.north east) {%
   \begin{achtung}[width=5cm,height=3cm]
 Immer an die Randextrema denken!
   \end{achtung}
 };
 \end{tikzpicture}
+\section{Beweisen lernen}\index{Beweis}
+Ein \textbf{Beweis} begründet eine Aussage für \emph{alle} zulässigen Fälle durch logisches Schließen aus Voraussetzungen und schon bekannten Sätzen. Ein Beispiel oder eine Rechnung mit konkreten Zahlen prüft nur einen Fall und beweist daher nicht. Die Beweise in diesem Skript sind blau gerahmt (\faCheckDouble); Vertiefungen für das Studium sind violett (\faGraduationCap) und gehören nicht zum Prüfungsstoff.
+\begin{merke}{Aufbau eines Beweises}{}
+\begin{enumerate}
+  \item \textbf{Behauptung} genau aufschreiben: \emph{Voraussetzung} (was gegeben ist) und \emph{Folgerung} (was gezeigt werden soll).
+  \item \textbf{Idee} in einem Satz: Welcher Zusammenhang trägt den Beweis?
+  \item \textbf{Schritte} mit Begründung: Jede Zeile folgt aus der vorigen oder aus einem bekannten Satz.
+  \item \textbf{Schluss:} Ausdrücklich festhalten, dass die Behauptung gezeigt ist ($\blacksquare$).
+\end{enumerate}
+\end{merke}
+\begin{merke}{Wichtige Begriffe der Logik}{}
+\begin{itemize}
+  \item $A\Rightarrow B$ (\glqq wenn $A$, dann $B$\grqq): $A$ ist \textbf{hinreichend} für $B$, und $B$ ist \textbf{notwendig} für $A$. Die Umkehrung $B\Rightarrow A$ muss nicht gelten.
+  \item $A\Longleftrightarrow B$ (\glqq genau dann, wenn\grqq): Beide Richtungen gelten, man muss beide zeigen.
+  \item Beispiel: $f'(x_0)=0$ ist \emph{notwendig} für einen Extremwert in $x_0$, aber nicht \emph{hinreichend} (Gegenbeispiel $f(x)=x^3$).
+  \item \textbf{Verneinung:} \glqq Für alle $x$ gilt $E(x)$\grqq{} wird verneint zu \glqq Es gibt ein $x$, für das $E(x)$ nicht gilt\grqq. Deshalb widerlegt \emph{ein} Gegenbeispiel eine \glqq für alle\grqq-Aussage.
+\end{itemize}
+\end{merke}
+\begin{bsp}{Vier Beweistechniken}{}
+\begin{description}
+  \item[Direkter Beweis.] \emph{Die Summe zweier ungerader Zahlen ist gerade.} Mit $2m+1$ und $2n+1$ ($m,n\in\mathds{Z}$) gilt $(2m+1)+(2n+1) = 2\cdot(m+n+1)$, also eine gerade Zahl.
+  \item[Gegenbeispiel.] \emph{Behauptung: Jede stetige Funktion ist differenzierbar.} Falsch: $f(x)=|x|$ ist in $0$ stetig, aber nicht differenzierbar.
+  \item[Kontraposition.] $A\Rightarrow B$ ist gleichwertig zu $\neg B\Rightarrow\neg A$. \emph{Ist $n^2$ gerade, so ist $n$ gerade.} Kontraposition: Ist $n=2m+1$ ungerade, so ist $n^2 = 4m^2+4m+1 = 2\cdot(2m^2+2m)+1$ ungerade.
+  \item[Widerspruchsbeweis.] Man nimmt das Gegenteil der Behauptung an und führt es zu einem Widerspruch.
+\end{description}
+\end{bsp}
+\begin{beweis}{$\sqrt{2}$ ist irrational}
+Annahme: $\sqrt{2} = \dfrac{p}{q}$ mit teilerfremden $p,q\in\mathds{N}$, $q\neq 0$. Quadrieren ergibt $2q^2 = p^2$. Also ist $p^2$ gerade, nach dem Beispiel zur Kontraposition auch $p$; sei $p=2r$. Dann ist $2q^2 = 4r^2$, also $q^2 = 2r^2$. Somit ist $q^2$ gerade und damit auch $q$. Damit haben $p$ und $q$ den gemeinsamen Teiler $2$. Das widerspricht der Teilerfremdheit. Die Annahme ist falsch, $\sqrt{2}$ ist irrational.\BeweisEnde
+\end{beweis}
+\begin{bem}{Typische Fehler beim Beweisen}{}
+\begin{itemize}
+  \item \emph{Beweis durch Beispiel:} Eine Aussage für $x=2$ nachzurechnen beweist nichts für alle $x$.
+  \item \emph{Zirkelschluss:} Die Behauptung wird in der Begründung schon benutzt.
+  \item \emph{Division durch null:} \glqq Beweis\grqq{} von $2=1$: Aus $a=b$ folgt $a^2=ab$, also $a^2-b^2=ab-b^2$ und $(a+b)(a-b)=b(a-b)$. Kürzt man $(a-b)$, folgt $a+b=b$, also $2b=b$ und $2=1$. Der Fehler: $a-b=0$, man hat durch null geteilt.
+\end{itemize}
+\end{bem}
 \section{Handschriftliche Ausführungen}
 \label{sec:Polynome_10} % Label fur den Verweis aus dem Inhaltsverzeichnis
 \includepdf[%

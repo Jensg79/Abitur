@@ -232,6 +232,16 @@ f'(x_0)&= \lim_{h\rightarrow 0} \dfrac{f(x_0 +h) - f(x_0)}{h}\\
 \end{equation*}
 \end{itemize}
 \end{bsp*}
+\begin{beweis}{Ableitung der Potenzfunktion}
+\textbf{Behauptung:} Für $f(x) = x^n$ mit $n\in\mathds{N}\setminus\{0\}$ gilt $f'(x_0) = n\cdot x_0^{\,n-1}$.\\
+\textbf{Idee:} Man multipliziert $(x_0+h)^n$ mit dem binomischen Lehrsatz aus. Alle Terme ab $h^2$ enthalten nach der Division durch $h$ noch den Faktor $h$ und verschwinden im Grenzwert.\\
+\textbf{Beweis:} Nach dem binomischen Lehrsatz gilt
+\[(x_0+h)^n = x_0^n + n\cdot x_0^{n-1}\cdot h + h^2\cdot R(h)\quad\text{mit}\quad R(h) = \sum_{k=2}^{n}\binom{n}{k}x_0^{n-k}h^{k-2},\]
+wobei $R$ ein Polynom in $h$ ist (für $n=1$ ist $R(h)=0$). Damit folgt für $h\neq 0$
+\[\dfrac{(x_0+h)^n - x_0^n}{h} = n\cdot x_0^{n-1} + h\cdot R(h).\]
+Für $h\longrightarrow 0$ strebt $h\cdot R(h)$ gegen $0$, denn das Polynom $R$ bleibt in der Nähe von $0$ beschränkt. Also ist $f'(x_0) = n\cdot x_0^{n-1}$.\BeweisEnde
+\end{beweis}
+
 \subsection{Stetigkeit}
 \begin{merke}{Stetigkeit}{}
     Ist \(\mathds{D}_f\) ein Intervall, so ist \(f\) genau dann stetig, wenn der Graph \(G_f\) ohne \enquote{Absetzen} gezeichnet werden kann (anschauliche Faustregel).
@@ -307,6 +317,14 @@ Der Differenzenquotient hat daher für $h\rightarrow 0$ keinen Grenzwert, die Fu
 Wenn die Funktion \(f\) in \(x_0\) differenzierbar ist, dann ist \(f\) in \(x_0\) auch stetig. Allerdings garantiert die Stetigkeit einer Funktion \(f\) in \(x_0\) nicht deren Differenzierbarkeit in \(x_0\). \\
 Es gibt Funktionen, die überall stetig sind und nirgends differenzierbar\footnote{Siehe die Weierstraß-Funktion.}.
 \end{b8d}
+\begin{beweis}{Differenzierbar impliziert stetig}
+\textbf{Behauptung:} Ist $f$ in $x_0$ differenzierbar, so ist $f$ in $x_0$ stetig.\\
+\textbf{Beweis:} Für $h\neq 0$ gilt
+\[f(x_0+h) - f(x_0) = h\cdot\dfrac{f(x_0+h)-f(x_0)}{h}.\]
+Für $h\longrightarrow 0$ strebt der Faktor $h$ gegen $0$ und der Differenzenquotient gegen $f'(x_0)$. Nach den Grenzwertsätzen strebt das Produkt gegen $0\cdot f'(x_0) = 0$. Also gilt $\lim\limits_{h\rightarrow 0} f(x_0+h) = f(x_0)$, das ist die Stetigkeit in $x_0$.\BeweisEnde\\
+\textbf{Die Umkehrung gilt nicht:} $f(x)=|x|$ ist in $x_0=0$ stetig, aber nicht differenzierbar (Gegenbeispiel).
+\end{beweis}
+
 \subsection{Lineare Transformation}
 \begin{bem*}{}\index{Lineare Transformation}
 Die lineare Transformation der Betragsfunktion ändert nichts an der Nicht-Differenzierbarkeit der Funktion. Ein Beispiel für die Transformationen mithilfe des Betrags wird im Anhang \ref{ltbf} erläutert.
@@ -627,6 +645,18 @@ Kurz: \(\;f'(x_0)=0\) und \(f\) hat in \(x_0\) einen Wendepunkt.
  \begin{satz}{Notwendige Bedingung für innere Extrempunkte}{}\index{Monotonie!Notwendige Bedingung}
    Eine Funktion $f$ und ihre Ableitung $f'$ seien auf einem Intervall $I$ definiert. Dann gilt: \textcolor{red}{Hat} $f$ an einer inneren Stelle $x_0\in I$ einen \textcolor{red}{Extremwert}, so ist \textcolor{red}{$f'(x_0)=0$}
  \end{satz}
+\begin{beweis}{Notwendige Bedingung für Extrema}
+\textbf{Behauptung:} Ist $f$ in $x_0$ differenzierbar und hat $f$ an der inneren Stelle $x_0$ einen Extremwert, so gilt $f'(x_0)=0$.\\
+\textbf{Idee:} Bei einem Hochpunkt sind die Sekantensteigungen links vom Hochpunkt nicht negativ und rechts davon nicht positiv. Der Grenzwert muss beides erfüllen.\\
+\textbf{Beweis} (für ein Maximum; ein Minimum folgt analog): Für alle $h$ mit hinreichend kleinem Betrag gilt $f(x_0+h)\leq f(x_0)$, also $f(x_0+h)-f(x_0)\leq 0$.
+\begin{itemize}
+  \item Für $h>0$ ist $\dfrac{f(x_0+h)-f(x_0)}{h}\leq 0$, also $f'(x_0)\leq 0$.
+  \item Für $h<0$ ist der Zähler $\leq 0$ und der Nenner negativ, also $\dfrac{f(x_0+h)-f(x_0)}{h}\geq 0$ und damit $f'(x_0)\geq 0$.
+\end{itemize}
+Da der Grenzwert bei beiden Annäherungen derselbe ist, folgt $f'(x_0) = 0$.\BeweisEnde\\
+\textbf{Die Umkehrung gilt nicht:} Für $f(x)=x^3$ ist $f'(0)=0$, aber $x_0=0$ ist kein Extremum (Terrassenpunkt). Die Bedingung ist notwendig, aber nicht hinreichend.
+\end{beweis}
+
  \begin{b8d}{Vorzeichenwechsel und Extrema}{}\index{Monotonie!Vorzeichenwechsel}
  Die Art der einzelnen Extrema lässt sich leicht durch die Vorzeichenwechsel (VZW) der Ableitung bestimmen. Dabei betrachtet man alle Stellen $x_i$ aus einer (hinreichend kleinen) Umgebung von $x_0$.
  \begin{itemize}
@@ -2350,6 +2380,14 @@ In Kombination mit Potenzfunktionen wächst die $\ln{}$-Funktion langsamer als j
 \begin{satz}{Ableitung der $\ln$-Funktion}{} \index{Funktionen!Logarithmusfunktion!Ableitung}
 Die natürliche Logarithmusfunktion $f(x) = \ln{(x)}$ besitzt folgende Ableitung: $$f'(x) = \dfrac{1}{x}$$ für alle $x\in \mathds{R}^+$
 \end{satz}
+\begin{beweis}{Ableitung der Logarithmusfunktion}
+\textbf{Behauptung:} $(\ln{(x)})' = \dfrac{1}{x}$ für $x>0$.\\
+\textbf{Voraussetzung:} $\ln$ ist differenzierbar (das wird hier als bekannt angenommen) und $(e^x)'=e^x$.\\
+\textbf{Beweis:} Für alle $x>0$ gilt $e^{\ln{(x)}} = x$. Beide Seiten werden nach $x$ abgeleitet, links mit der Kettenregel:
+\[e^{\ln{(x)}}\cdot(\ln{(x)})' = 1\quad\Longrightarrow\quad x\cdot(\ln{(x)})' = 1\quad\Longrightarrow\quad(\ln{(x)})' = \dfrac{1}{x}.\]
+Damit ist die Behauptung gezeigt.\BeweisEnde
+\end{beweis}
+
 \begin{satz}{Ableitungen spezieller $\ln$-Funktionen}{}
 Die $\ln$-Funktion tritt häufig mit anderen Funktionen verknüpft auf. So ist $f(x) = \ln{(g(x))}$ mit $g(x)>0$ eine der am häufigsten auftretenden Funktionen. Hierbei ist zu beachten, dass die Kettenregel für die Ableitung angewendet werden muss. Damit ergibt sich für die Ableitung $$f'(x) = \dfrac{1}{ g(x)} \cdot g'(x) = \dfrac{g'(x)}{g(x)}.$$  
 Bei der Klasse von Funktionen $f(x) = \ln{x} \cdot g(x)$ muss die Produktregel verwendet werden. Es folgt damit, dass
@@ -2770,6 +2808,23 @@ Die Integralfunktion $I_a$ der Funktion $f$ ist damit eine Stammfunktion von $f$
             limits={a, b},
             variable={x}]{f(x)} = [F(x)]_a^b = F(b) - F(a)$$}
  \end{satz}
+\begin{beweis}{Hauptsatz der Differential- und Integralrechnung}
+\textbf{Behauptung:} Ist $f$ stetig auf $[r;s]$ und $I_a(x)=\integral[limits-mode=limits,limits={a, x}, variable={t}]{f(t)}$, so gilt $I_a'(x) = f(x)$.\\
+\textbf{Idee:} Der Zuwachs $I_a(x+h)-I_a(x)$ ist die Fläche eines schmalen Streifens der Breite $h$. Seine Höhe liegt zwischen dem kleinsten und dem größten Funktionswert auf dem Streifen, und beide rücken für $h\longrightarrow 0$ an $f(x)$ heran.\\
+\textbf{Beweis} (Anschauungsniveau, für $h>0$; für $h<0$ analog): Aus der Additivität der Flächenbilanz folgt
+\[I_a(x+h)-I_a(x) = \integral[limits-mode=limits,limits={x, x+h}, variable={t}]{f(t)}.\]
+Da $f$ stetig ist, nimmt $f$ auf $[x;x+h]$ ein Minimum $m_h$ und ein Maximum $M_h$ an. Der Streifen liegt zwischen einem Rechteck der Höhe $m_h$ und einem der Höhe $M_h$, beide mit der Breite $h$:
+\[h\cdot m_h \leq I_a(x+h)-I_a(x)\leq h\cdot M_h\quad\Longrightarrow\quad m_h\leq\dfrac{I_a(x+h)-I_a(x)}{h}\leq M_h.\]
+Wegen der Stetigkeit von $f$ gilt $m_h\longrightarrow f(x)$ und $M_h\longrightarrow f(x)$ für $h\longrightarrow 0$. Der Differenzenquotient ist eingeschlossen und strebt daher gegen $f(x)$. Also ist $I_a'(x)=f(x)$.\BeweisEnde\\
+\textbf{Grenze des Beweises:} Eine strenge Fassung braucht die Definition des Integrals über Ober- und Untersummen.
+\end{beweis}
+\begin{beweis}{Berechnung von Integralen mit einer Stammfunktion}
+\textbf{Behauptung:} Ist $F$ eine Stammfunktion der stetigen Funktion $f$, so gilt $\integral[limits-mode=limits,limits={a, b}]{f(x)} = F(b)-F(a)$.\\
+\textbf{Beweis:} Nach dem Hauptsatz ist $I_a$ eine Stammfunktion von $f$. Zwei Stammfunktionen auf einem Intervall unterscheiden sich nur um eine Konstante, also gilt $F(x) = I_a(x)+c$. Damit ist
+\[F(b)-F(a) = \big(I_a(b)+c\big)-\big(I_a(a)+c\big) = I_a(b)-I_a(a) = I_a(b) - 0 = \integral[limits-mode=limits,limits={a, b}]{f(x)},\]
+denn $I_a(a)=0$ (Integral über ein Intervall der Breite null).\BeweisEnde
+\end{beweis}
+
  \begin{b8d}{Erläuterung Integral}{}
 Bei der Berechnung eines Integrals verwendet man folgende Schreibweise:\\
 \begin{tikzpicture}[

@@ -191,6 +191,23 @@ colframe=gray!85!black,fonttitle=\bfseries,
 \newtcbtheorem[number within=section]{bem}
   {Bemerkung}{enhanced jigsaw,breakable,colback=red!2,colframe=red!35!black,fonttitle=\bfseries,title after break={Bemerkung (Fortsetzung)}}{theorem}
 
+% --- Beweise und Exkurse ---
+% \begin{beweis}{Titel} ... \end{beweis}  -> Kernbeweis (so im Abitur denkbar), Abschluss mit \BeweisEnde
+% \begin{exkurs}{Titel} ... \end{exkurs}  -> Vertiefung fürs Studium, über den Lehrplan hinaus
+% \ExkurseAus (in Abitur.tex direkt nach \begin{document}) blendet alle Exkurse aus (Schülerfassung).
+\RequirePackage{environ}
+\newif\ifexkurse \exkursetrue
+\newcommand{\ExkurseAus}{\exkursefalse}
+\newcommand{\BeweisEnde}{\hfill\(\blacksquare\)}
+\newtcolorbox{beweisbox}[1]{enhanced jigsaw,breakable,colback=blue!3,colframe=blue!55!black,
+  fonttitle=\bfseries,title={\faCheckDouble\ Beweis: #1},
+  title after break={\faCheckDouble\ Beweis (Fortsetzung)}}
+\newtcolorbox{exkursbox}[1]{enhanced jigsaw,breakable,colback=violet!4,colframe=violet!60!black,
+  fonttitle=\bfseries,title={\faGraduationCap\ Exkurs Studium: #1},
+  title after break={\faGraduationCap\ Exkurs Studium (Fortsetzung)}}
+\newenvironment{beweis}[1]{\begin{beweisbox}{#1}}{\end{beweisbox}}
+\NewEnviron{exkurs}[1]{\ifexkurse\begin{exkursbox}{#1}\BODY\end{exkursbox}\fi}
+
 % --- Übungsaufgaben (Übungskapitel) ---
 % Nummerierung Ü <Kapitel>.<Aufgabe>, z. B. Ü 2.4 = Kapitel 2, Aufgabe 4.
 % \begin{uebung}{Thema} ... \end{uebung}   -> Aufgabe mit Hilfsmitteln
